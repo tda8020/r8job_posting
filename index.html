@@ -20,6 +20,10 @@
       margin: 0;
     }
 
+    :root {
+      --input-color: #000000;
+    }
+
     body {
       background-color: #525659;
       font-family: "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", serif;
@@ -189,6 +193,111 @@
       border-color: #38bdf8;
     }
 
+    /* 入力文字・丸印（○）の色変更コントロール */
+    .color-select-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      background: #334155;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #475569;
+    }
+    .color-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+    .color-swatch:hover {
+      transform: scale(1.12);
+    }
+    .color-swatch.active {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.45);
+    }
+    .color-picker-input {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: 1px solid #64748b;
+      border-radius: 4px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .color-picker-input::-webkit-color-swatch-wrapper {
+      padding: 1px;
+    }
+    .color-picker-input::-webkit-color-swatch {
+      border: none;
+      border-radius: 2px;
+    }
+
+    /* プレビュー拡大・縮小コントロール */
+    .zoom-ctrl-wrap {
+      display: inline-flex;
+      align-items: center;
+      background: #0f172a;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .btn-zoom {
+      background: #334155;
+      color: #f8fafc;
+      border: none;
+      border-radius: 4px;
+      min-width: 26px;
+      height: 24px;
+      padding: 0 6px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+      font-family: inherit;
+    }
+    .btn-zoom:hover {
+      background: #475569;
+    }
+    .btn-zoom:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-zoom-fit {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 0 7px;
+    }
+    .zoom-pct-btn {
+      background: transparent;
+      color: #e2e8f0;
+      border: none;
+      border-radius: 4px;
+      min-width: 48px;
+      height: 24px;
+      padding: 0 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .zoom-pct-btn:hover {
+      background: #1e293b;
+      color: #38bdf8;
+    }
+
     .height-badge {
       display: none;
       align-items: center;
@@ -231,6 +340,97 @@
     body.edit-row-mode .btn-save-default,
     body.edit-row-mode .btn-copy-rows {
       display: inline-flex;
+    }
+
+    /* 編集（枠名・入力項目名表示）ボタン＆オーバーレイ */
+    .btn-edit-inspect {
+      background: #475569;
+      color: #ffffff;
+      border: 1px solid #64748b;
+    }
+    .btn-edit-inspect:hover {
+      background: #64748b;
+    }
+    .btn-edit-inspect.active {
+      background: #7c3aed;
+      border-color: #a78bfa;
+      color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(167, 139, 250, 0.35);
+    }
+
+    .edit-labels-layer {
+      display: none;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 45;
+    }
+    body.edit-inspect-mode .edit-labels-layer {
+      display: block;
+    }
+    body.edit-inspect-mode input[type="text"],
+    body.edit-inspect-mode textarea {
+      color: rgba(15, 23, 42, 0.2) !important;
+      background-color: rgba(236, 253, 245, 0.55) !important;
+      box-shadow: inset 0 0 0 0.75px rgba(5, 150, 105, 0.65);
+    }
+    body.edit-inspect-mode input[type="text"]::placeholder,
+    body.edit-inspect-mode textarea::placeholder {
+      color: transparent !important;
+    }
+    body.edit-inspect-mode .circle-opt {
+      background-color: rgba(254, 243, 199, 0.6);
+      box-shadow: inset 0 0 0 0.6px rgba(217, 119, 6, 0.55);
+    }
+
+    .edit-frame-badge {
+      position: absolute;
+      background: rgba(30, 64, 175, 0.92);
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Meiryo", sans-serif;
+      font-size: 5.2pt;
+      font-weight: 700;
+      line-height: 1.1;
+      padding: 0.5px 3px;
+      border-radius: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: auto;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+      z-index: 4;
+    }
+    .edit-frame-badge:hover {
+      background: #1d4ed8;
+      max-width: none !important;
+      z-index: 12;
+    }
+
+    .edit-field-badge {
+      position: absolute;
+      transform: translate(-50%, -20%);
+      background: rgba(255, 255, 255, 0.93);
+      color: #065f46;
+      border: 0.75px solid #059669;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Meiryo", sans-serif;
+      font-size: 5.5pt;
+      font-weight: 700;
+      line-height: 1.1;
+      padding: 0.5px 2.5px;
+      border-radius: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      pointer-events: auto;
+      cursor: pointer;
+      z-index: 3;
+    }
+    .edit-field-badge:hover {
+      background: #ecfdf5;
+      border-color: #047857;
+      max-width: none !important;
+      z-index: 11;
     }
 
     /* 行幅リサイズハンドル（編集モード時のみ有効） */
@@ -386,8 +586,13 @@
       width: 100%;
       overflow-x: auto;
       display: flex;
-      justify-content: center;
       padding: 0 12px;
+    }
+
+    .sheet-scale-box {
+      margin: 0 auto;
+      flex-shrink: 0;
+      position: relative;
     }
 
     .sheet {
@@ -402,6 +607,7 @@
       justify-content: center;
       flex-shrink: 0;
       position: relative;
+      transform-origin: top left;
     }
 
     /* タイトル（高さ約11mm） */
@@ -410,6 +616,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      font-family: "MS Mincho", "ＭＳ 明朝", serif;
       font-size: 15.5pt;
       font-weight: 700;
       letter-spacing: 0.2em;
@@ -429,9 +636,14 @@
     }
 
     .bt { border-top: 0.45pt solid #000; }
+    .bt-1pt { border-top: 1pt solid #000; }
+    .bt-thick { border-top: 1.5pt solid #000; }
     .bb { border-bottom: 0.45pt solid #000; }
+    .bb-thick-cell { border-bottom: 1.5pt solid #000; }
     .bl { border-left: 0.45pt solid #000; }
     .br { border-right: 0.45pt solid #000; }
+    .br-1pt { border-right: 1pt solid #000; }
+    .br-thick-cell { border-right: 1.5pt solid #000; }
 
     .bb-thick { border-bottom: 0.45pt solid #000; }
     .br-thick { border-right: 0.45pt solid #000; }
@@ -504,7 +716,7 @@
     textarea {
       font-family: "Meiryo", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
       font-size: 8.5pt;
-      color: #000;
+      color: var(--input-color, #000000);
       background-color: rgba(186, 230, 253, 0.38);
       border: none;
       outline: none;
@@ -673,7 +885,7 @@
       right: -3px;
       top: -2px;
       bottom: -2px;
-      border: 1px solid #000;
+      border: 1px solid var(--input-color, #000000);
       border-radius: 50%;
       pointer-events: none;
     }
@@ -769,19 +981,27 @@
       }
       .no-print { display: none !important; }
       .sheet-wrapper { padding: 0 !important; overflow: visible !important; display: block !important; }
+      .sheet-scale-box { width: auto !important; height: auto !important; margin: 0 !important; }
       .sheet {
         box-shadow: none !important;
         margin: 0 !important;
+        transform: none !important;
         page-break-after: avoid;
         page-break-before: avoid;
       }
       input[type="text"],
       textarea {
         background-color: transparent !important;
+        color: var(--input-color, #000000) !important;
+        box-shadow: none !important;
       }
       input[type="text"]::placeholder,
       textarea::placeholder {
         color: transparent !important;
+      }
+      .circle-opt {
+        background-color: transparent !important;
+        box-shadow: none !important;
       }
       .circle-opt:hover { background-color: transparent !important; }
       .notes-qr-box { background-color: transparent !important; }
@@ -791,6 +1011,7 @@
       .resize-tooltip,
       .note-badge,
       .hover-note-tooltip,
+      .edit-labels-layer,
       .help-panel { display: none !important; }
     }
   </style>
@@ -806,13 +1027,13 @@
       <button type="button" class="btn btn-secondary" id="btnToggleHelp">入力方法</button>
     </div>
     <div class="toolbar-actions">
-      <label class="toggle-wrap" id="editRowWrap">
-        <input type="checkbox" id="toggleEditRow">
-        <span>行幅編集モード</span>
-      </label>
-      <button type="button" class="btn btn-save-default" id="btnSaveDefaultRows">現在値を初期値に保存</button>
-      <button type="button" class="btn btn-copy-rows" id="btnCopyRowHeights">行幅データコピー</button>
-      <button type="button" class="btn btn-reset-rows" id="btnResetRows">行幅リセット</button>
+      <div class="zoom-ctrl-wrap" title="プレビュー画面の拡大・縮小（Ctrl + ホイールでも操作可）">
+        <button type="button" class="btn-zoom" id="btnZoomOut" title="縮小 (－10%)">－</button>
+        <button type="button" class="zoom-pct-btn" id="btnZoomReset" title="クリックで100%表示に戻す">100%</button>
+        <button type="button" class="btn-zoom" id="btnZoomIn" title="拡大 (＋10%)">＋</button>
+        <button type="button" class="btn-zoom btn-zoom-fit" id="btnZoomFit" title="画面サイズに合わせて全体表示">全体</button>
+      </div>
+      <button type="button" class="btn btn-edit-inspect" id="btnEditInspect">編集</button>
       <label class="toggle-wrap">
         <input type="checkbox" id="toggleGuide" checked>
         <span>入力枠ガイド表示</span>
@@ -827,6 +1048,13 @@
           <option value="mspmincho">MS P明朝</option>
         </select>
       </label>
+      <div class="color-select-wrap" title="入力した文字や丸印（○）の色を変更します">
+        <span>入力色</span>
+        <button type="button" class="color-swatch active" data-color="#000000" style="background:#000000;" title="黒（標準）"></button>
+        <button type="button" class="color-swatch" data-color="#dc2626" style="background:#dc2626;" title="赤（記入例・朱書きなど）"></button>
+        <button type="button" class="color-swatch" data-color="#1d4ed8" style="background:#1d4ed8;" title="青"></button>
+        <input type="color" id="inputColorPicker" class="color-picker-input" value="#000000" title="自由な色を選択">
+      </div>
       <button type="button" class="btn btn-sample" id="btnSample">サンプル入力</button>
       <button type="button" class="btn btn-secondary" id="btnSaveJson">JSON保存</button>
       <button type="button" class="btn btn-secondary" id="btnLoadJson">JSON読込</button>
@@ -840,16 +1068,16 @@
     <div class="help-panel" id="helpPanel">
       <div class="help-grid">
         <div>
-          <div class="help-item-title">① 文字・数値の入力</div>
-          各枠内をクリックして直接入力します。基本給や手当を入力すると「合計」欄が自動計算されます（手入力での上書きも可能）。
+          <div class="help-item-title">③ 表示・フォント・入力色の切替</div>
+          「－ / 100% / ＋ / 全体」ボタン（または Ctrl＋マウスホイール）でプレビューを拡大縮小できます。「入力枠ガイド表示」「入力フォント」「入力色（文字・○の色）」の切替も可能です。
         </div>
         <div>
           <div class="help-item-title">② 丸印（○）の付け方</div>
           「有・無」「一般・小児」「全額・定額」などの選択肢をクリックすると○が付きます。もう一度クリックすると解除されます。
         </div>
         <div>
-          <div class="help-item-title">③ 表示・行幅の調整</div>
-          「入力枠ガイド表示」で水色の背景枠を切替、「入力フォント」で書体を変更できます。「行幅編集モード」では各行の下罫線をドラッグして高さを調整できます。
+          <div class="help-item-title">③ 表示・フォントの切替</div>
+          「－ / 100% / ＋ / 全体」ボタン（または Ctrl＋マウスホイール）でプレビューを拡大縮小できます。「入力枠ガイド表示」や「入力フォント」の切替も可能です。
         </div>
         <div>
           <div class="help-item-title">④ 保存・サンプル・PDF出力</div>
@@ -861,7 +1089,8 @@
   </header>
 
   <!-- A4用紙本体 -->
-  <main class="sheet-wrapper">
+  <main class="sheet-wrapper" id="sheetWrapper">
+    <div class="sheet-scale-box" id="sheetScaleBox">
     <div class="sheet">
 
       <!-- タイトル（高さ11mm） -->
@@ -873,7 +1102,7 @@
         <!-- ==================================================================
              セクション1：診療所情報（合計高さ 60mm）
              ================================================================== -->
-        <section class="sec-1 bb">
+        <section class="sec-1 bb-thick">
           <!-- 左端 4.8%：縦書き「診療所情報」 -->
           <div style="width: 4.8%;" class="br v-text">診療所情報</div>
 
@@ -1054,30 +1283,30 @@
           <div class="row">
 
             <!-- 左メインカラム (全体比 0%〜76.0%) -->
-            <div class="col br" style="width: 76%;">
+            <div class="col br-thick" style="width: 76%;">
               <!-- 1. 求人情報（職種） (8.5mm) ※ラベルは左端から全体比22.5% (22.5/76 = 29.6053%) -->
               <div class="row bb" style="height: 8.5mm;" data-row-id="s2_job" data-default-height="8.5">
-                <div class="br label-cell" style="width: 29.6053%;">求人情報（職種）</div>
+                <div class="br bt-1pt label-cell" style="width: 29.6053%;">求人情報（職種）</div>
                 <div class="row" style="width: 70.3947%;">
-                  <div class="br center" style="width: 33.3333%;">歯科医師</div>
-                  <div class="br center" style="width: 33.3333%;">歯科技工士</div>
-                  <div class="center" style="width: 33.3334%;">歯科衛生士</div>
+                  <div class="br bt-1pt center" style="width: 33.3333%;">歯科医師</div>
+                  <div class="br bt-1pt center" style="width: 33.3333%;">歯科技工士</div>
+                  <div class="bt-1pt br-1pt center" style="width: 33.3334%;">歯科衛生士</div>
                 </div>
               </div>
 
               <!-- 2. 求人（採用）数 (8.5mm) ※下線は太線 1.5pt solid #000（ここから下が「労働条件等」の縦枠） -->
-              <div class="row bb" style="height: 8.5mm;" data-row-id="s2_hire" data-default-height="8.5">
-                <div class="br label-cell" style="width: 29.6053%;">求人（採用）数</div>
+              <div class="row" style="height: 8.5mm;" data-row-id="s2_hire" data-default-height="8.5">
+                <div class="br bb-thick-cell label-cell" style="width: 29.6053%;">求人（採用）数</div>
                 <div class="row" style="width: 70.3947%;">
-                  <div class="br v-center" style="width: 33.3333%; justify-content: flex-end; padding: 0 5px;">
+                  <div class="br bb-thick-cell v-center" style="width: 33.3333%; justify-content: flex-end; padding: 0 5px;">
                     <input type="text" class="inp-inline inp-num flex-1" data-field="hire_dr">
                     <span style="margin-left: 3px;">名</span>
                   </div>
-                  <div class="br v-center" style="width: 33.3333%; justify-content: flex-end; padding: 0 5px;">
+                  <div class="br bb-thick-cell v-center" style="width: 33.3333%; justify-content: flex-end; padding: 0 5px;">
                     <input type="text" class="inp-inline inp-num flex-1" data-field="hire_dt">
                     <span style="margin-left: 3px;">名</span>
                   </div>
-                  <div class="v-center" style="width: 33.3334%; justify-content: flex-end; padding: 0 5px;">
+                  <div class="br-1pt bb-thick-cell v-center" style="width: 33.3334%; justify-content: flex-end; padding: 0 5px;">
                     <input type="text" class="inp-inline inp-num flex-1" data-field="hire_dh">
                     <span style="margin-left: 3px;">名</span>
                   </div>
@@ -1536,7 +1765,11 @@
         <div>※求人票が必要でなくなった場合に速やかにご連絡ください。【 一般社団法人富山県歯科医師会 無料職業紹介所 076-432-4466 】【 2023改 】</div>
       </footer>
 
+      <!-- 編集ボタンON時に枠名・入力項目名を表示するオーバーレイ層 -->
+      <div class="edit-labels-layer no-print" id="editLabelsLayer"></div>
+
     </div><!-- /.sheet -->
+    </div><!-- /.sheet-scale-box -->
   </main>
 
   <!-- トースト通知 -->
@@ -1573,21 +1806,26 @@
       const circles = document.querySelectorAll('[data-circle]');
       const salParts = document.querySelectorAll('.sal-part');
       const rowEls = document.querySelectorAll('[data-row-id]');
+      const sheetWrapperEl = document.getElementById('sheetWrapper');
+      const sheetScaleBoxEl = document.getElementById('sheetScaleBox');
       const sheetEl = document.querySelector('.sheet');
       const formFrameEl = document.querySelector('.form-frame');
       const docTitleEl = document.querySelector('.doc-title');
       const docFooterEl = document.querySelector('.doc-footer');
-      const toggleEditRow = document.getElementById('toggleEditRow');
-      const editRowWrap = document.getElementById('editRowWrap');
-      const btnSaveDefaultRows = document.getElementById('btnSaveDefaultRows');
-      const btnCopyRowHeights = document.getElementById('btnCopyRowHeights');
-      const btnResetRows = document.getElementById('btnResetRows');
+      const btnZoomOut = document.getElementById('btnZoomOut');
+      const btnZoomReset = document.getElementById('btnZoomReset');
+      const btnZoomIn = document.getElementById('btnZoomIn');
+      const btnZoomFit = document.getElementById('btnZoomFit');
+      const btnEditInspect = document.getElementById('btnEditInspect');
+      const editLabelsLayer = document.getElementById('editLabelsLayer');
       const toolbarGuide = document.getElementById('toolbarGuide');
       const heightBadge = document.getElementById('heightBadge');
       const resizeTooltip = document.getElementById('resizeTooltip');
       const hoverNoteTooltip = document.getElementById('hoverNoteTooltip');
       const toggleGuide = document.getElementById('toggleGuide');
       const selectInputFont = document.getElementById('selectInputFont');
+      const inputColorPicker = document.getElementById('inputColorPicker');
+      const colorSwatches = document.querySelectorAll('.color-swatch');
       const btnToggleHelp = document.getElementById('btnToggleHelp');
       const helpPanel = document.getElementById('helpPanel');
       const btnPdfExport = document.getElementById('btnPdfExport');
@@ -1609,12 +1847,166 @@
       let toastTimer = null;
       let currentNotesQrUrl = '';
       let dynamicFontStyleEl = null;
+      let currentInputColor = '#000000';
+      let currentZoom = 1;
+      const ZOOM_MIN = 0.4;
+      const ZOOM_MAX = 2.5;
+      const ZOOM_STEP = 0.1;
+
       const INPUT_FONTS = {
         meiryo: '"Meiryo", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif',
         yugothic: '"Yu Gothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif',
         yumincho: '"Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", serif',
         mspgothic: '"MS PGothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif',
         mspmincho: '"MS PMincho", "Hiragino Mincho ProN", "Yu Mincho", serif'
+      };
+
+      /** 編集表示モード用の枠名定義 */
+      const ROW_FRAME_NAMES = {
+        s1_kana: { name: 'ふりがな枠', pos: 'tl' },
+        s1_name: { name: '診療所名枠', pos: 'tl' },
+        s1_addr: { name: '郵便番号・住所枠', pos: 'tr' },
+        s1_tel: { name: 'TEL・FAX枠', pos: 'tl' },
+        s1_founder: { name: '開設者・開設年枠', pos: 'tl' },
+        s1_contact_lbl: { name: '連絡先見出し枠', pos: 'tl' },
+        s1_contact_name: { name: '担当者氏名枠', pos: 'tl' },
+        s1_stats: { name: '休業実績・年間休日枠', pos: 'tr' },
+        s1_overview: { name: '診療所の概要枠', pos: 'tl' },
+        s1_dept: { name: '診療内容枠', pos: 'tl' },
+        s2_job: { name: '求人情報(職種)枠', pos: 'tl' },
+        s2_hire: { name: '求人(採用)数枠', pos: 'tl' },
+        s2_base: { name: '基本給枠', pos: 'tl' },
+        s2_alw1: { name: '手当1枠', pos: 'tl' },
+        s2_alw2: { name: '手当2枠', pos: 'tl' },
+        s2_alw3: { name: '手当3枠', pos: 'tl' },
+        s2_sum: { name: '給与合計枠', pos: 'tl' },
+        s2_commute: { name: '通勤手当枠', pos: 'tl' },
+        s2_cutoff: { name: '給与締切・支払日枠', pos: 'tl' },
+        s2_raise: { name: '昇給枠', pos: 'tl' },
+        s2_bonus: { name: '賞与枠', pos: 'tl' },
+        s2_retire: { name: '退職金制度枠', pos: 'tl' },
+        s2_age: { name: '定年制・再雇用枠', pos: 'tl' },
+        s2_work1: { name: '就業時間1枠', pos: 'tl' },
+        s2_work2: { name: '就業時間2枠', pos: 'tl' },
+        s2_work3: { name: '就業時間3枠', pos: 'tl' },
+        s2_break: { name: '休憩枠', pos: 'tl' },
+        s2_shift: { name: '交代制枠', pos: 'tl' },
+        s2_var: { name: '変形労働時間制枠', pos: 'tl' },
+        s2_week: { name: '週所定労働時間枠', pos: 'tl' },
+        s2_ovt: { name: '時間外労働枠', pos: 'tl' },
+        s2_hol: { name: '休日詳細枠', pos: 'tr' },
+        s2_paid: { name: '有給休暇日数枠', pos: 'tl' },
+        s2_ins: { name: '加入保険等枠', pos: 'tl' },
+        s2_emp: { name: '雇用形態枠', pos: 'tl' },
+        s2_trial: { name: '試用期間枠', pos: 'tl' },
+        s3_docs: { name: '応募書類枠', pos: 'tl' },
+        s3_rec: { name: '受付期間枠', pos: 'tl' },
+        s3_sel: { name: '選考方法枠', pos: 'tl' },
+        s3_notes: { name: '補足事項枠', pos: 'tl' },
+        s3_smoke: { name: '受動喫煙対策枠', pos: 'tl' }
+      };
+
+      /** 編集表示モード用の入力項目名定義 */
+      const FIELD_ITEM_NAMES = {
+        clinic_kana: { short: 'ふりがな', full: '診療所名（ふりがな）' },
+        clinic_name: { short: '診療所名', full: '診療所名' },
+        zip: { short: '郵便番号', full: '郵便番号' },
+        address: { short: '所在地・住所', full: '所在地・就業場所（住所）' },
+        tel1: { short: 'TEL①', full: 'TEL（市外局番）' },
+        tel2: { short: 'TEL②', full: 'TEL（市内局番）' },
+        tel3: { short: 'TEL③', full: 'TEL（加入者番号）' },
+        fax1: { short: 'FAX①', full: 'FAX（市外局番）' },
+        fax2: { short: 'FAX②', full: 'FAX（市内局番）' },
+        fax3: { short: 'FAX③', full: 'FAX（加入者番号）' },
+        founder: { short: '開設者氏名', full: '開設者氏名' },
+        founded_year: { short: '開設年', full: '開設年' },
+        contact_name: { short: '担当者氏名', full: '連絡先【担当者】氏名' },
+        annual_holidays: { short: '休日数', full: '年間休日数' },
+        staff_dr: { short: '医師数', full: '歯科医師人数' },
+        staff_dt: { short: '技工士数', full: '歯科技工士人数' },
+        staff_dh: { short: '衛生士数', full: '歯科衛生士人数' },
+        staff_da: { short: '助手数', full: '歯科助手人数' },
+        staff_other: { short: '他人数', full: 'その他スタッフ人数' },
+        dept_other: { short: 'その他診療', full: '診療内容（その他）' },
+        unit_count: { short: 'ユニット数', full: 'ユニット台数' },
+        hire_dr: { short: '採用数(歯科医師)', full: '求人（採用）数：歯科医師' },
+        hire_dt: { short: '採用数(歯科技工士)', full: '求人（採用）数：歯科技工士' },
+        hire_dh: { short: '採用数(歯科衛生士)', full: '求人（採用）数：歯科衛生士' },
+        base_dr: { short: '基本給(歯科医師)', full: '基本給：歯科医師' },
+        base_dt: { short: '基本給(歯科技工士)', full: '基本給：歯科技工士' },
+        base_dh: { short: '基本給(歯科衛生士)', full: '基本給：歯科衛生士' },
+        alw1_name: { short: '手当1名称', full: '手当1（項目名）' },
+        alw1_dr: { short: '手当1(歯科医師)', full: '手当1金額：歯科医師' },
+        alw1_dt: { short: '手当1(歯科技工士)', full: '手当1金額：歯科技工士' },
+        alw1_dh: { short: '手当1(歯科衛生士)', full: '手当1金額：歯科衛生士' },
+        alw2_name: { short: '手当2名称', full: '手当2（項目名）' },
+        alw2_dr: { short: '手当2(歯科医師)', full: '手当2金額：歯科医師' },
+        alw2_dt: { short: '手当2(歯科技工士)', full: '手当2金額：歯科技工士' },
+        alw2_dh: { short: '手当2(歯科衛生士)', full: '手当2金額：歯科衛生士' },
+        alw3_name: { short: '手当3名称', full: '手当3（項目名）' },
+        alw3_dr: { short: '手当3額(医師)', full: '手当3金額：歯科医師' },
+        alw3_dr_txt: { short: '手当3補足(医師)', full: '手当3補足：歯科医師' },
+        alw3_dt: { short: '手当3額(技工士)', full: '手当3金額：歯科技工士' },
+        alw3_dt_txt: { short: '手当3補足(技工士)', full: '手当3補足：歯科技工士' },
+        alw3_dh: { short: '手当3額(衛生士)', full: '手当3金額：歯科衛生士' },
+        alw3_dh_txt: { short: '手当3補足(衛生士)', full: '手当3補足：歯科衛生士' },
+        sum_dr: { short: '合計(歯科医師)', full: '給与合計：歯科医師' },
+        sum_dt: { short: '合計(歯科技工士)', full: '給与合計：歯科技工士' },
+        sum_dh: { short: '合計(歯科衛生士)', full: '給与合計：歯科衛生士' },
+        commute_limit: { short: '通勤上限額', full: '通勤手当（上限金額）' },
+        cutoff_day: { short: '給与締切日', full: '給与締切日' },
+        pay_day: { short: '支払日', full: '給与支払日' },
+        raise_times: { short: '回数', full: '昇給回数（年）' },
+        raise_month: { short: '昇給月', full: '昇給月' },
+        raise_min: { short: '昇給下限', full: '昇給額（下限）' },
+        raise_max: { short: '昇給上限', full: '昇給額（上限）' },
+        raise_pct: { short: '昇給率', full: '昇給率（％）' },
+        bonus_times: { short: '回数', full: '賞与回数（年）' },
+        bonus_months: { short: '月数', full: '賞与合計ヶ月分' },
+        bonus_min: { short: '賞与下限', full: '賞与額（下限）' },
+        bonus_max: { short: '賞与上限', full: '賞与額（上限）' },
+        retire_years: { short: '勤続年数', full: '退職金制度（勤続年数）' },
+        age_limit: { short: '定年歳', full: '定年年齢' },
+        rehire_age: { short: '再雇用歳', full: '定年後の再雇用上限年齢' },
+        work1_days: { short: '就業1(曜日)', full: '就業時間1：曜日' },
+        work1_sh: { short: '開始時', full: '就業時間1：開始（時）' },
+        work1_sm: { short: '開始分', full: '就業時間1：開始（分）' },
+        work1_eh: { short: '終了時', full: '就業時間1：終了（時）' },
+        work1_em: { short: '終了分', full: '就業時間1：終了（分）' },
+        work2_days: { short: '就業2(曜日)', full: '就業時間2：曜日' },
+        work2_sh: { short: '開始時', full: '就業時間2：開始（時）' },
+        work2_sm: { short: '開始分', full: '就業時間2：開始（分）' },
+        work2_eh: { short: '終了時', full: '就業時間2：終了（時）' },
+        work2_em: { short: '終了分', full: '就業時間2：終了（分）' },
+        work3_days: { short: '就業3(曜日)', full: '就業時間3：曜日' },
+        work3_sh: { short: '開始時', full: '就業時間3：開始（時）' },
+        work3_sm: { short: '開始分', full: '就業時間3：開始（分）' },
+        work3_eh: { short: '終了時', full: '就業時間3：終了（時）' },
+        work3_em: { short: '終了分', full: '就業時間3：終了（分）' },
+        break_min: { short: '休憩時間', full: '休憩時間（分）' },
+        week_hr: { short: '週時間', full: '週の所定労働時間（時間）' },
+        week_min: { short: '週分', full: '週の所定労働時間（分）' },
+        ovt_hr: { short: '残業時間', full: '月平均時間外労働時間' },
+        hol_days: { short: '休日(曜日)', full: '休日（曜日）' },
+        hol_other1: { short: '休日(その他)', full: '休日（その他）' },
+        paid_leave: { short: '有給日数', full: '6ヵ月経過後の年次有給休暇日数' },
+        ins_other: { short: 'その他保険', full: '加入保険等（その他）' },
+        emp_sy: { short: '開始年', full: '契約期間：開始（年）' },
+        emp_sm: { short: '開始月', full: '契約期間：開始（月）' },
+        emp_sd: { short: '開始日', full: '契約期間：開始（日）' },
+        emp_ey: { short: '終了年', full: '契約期間：終了（年）' },
+        emp_em: { short: '終了月', full: '契約期間：終了（月）' },
+        emp_ed: { short: '終了日', full: '契約期間：終了（日）' },
+        trial_months: { short: '試用月数', full: '試用期間（ヶ月）' },
+        trial_chg_detail: { short: '試用期間条件変更内容', full: '試用期間中の条件変更内容' },
+        rec_sy: { short: '開始年', full: '受付期間：開始（年）' },
+        rec_sm: { short: '開始月', full: '受付期間：開始（月）' },
+        rec_sd: { short: '開始日', full: '受付期間：開始（日）' },
+        rec_ey: { short: '終了年', full: '受付期間：終了（年）' },
+        rec_em: { short: '終了月', full: '受付期間：終了（月）' },
+        rec_ed: { short: '終了日', full: '受付期間：終了（日）' },
+        sel_other: { short: 'その他選考', full: '選考方法（その他）' },
+        notes: { short: '補足事項テキスト', full: '補足事項（自由記述）' }
       };
 
       function applyInputFont(fontKey) {
@@ -1628,6 +2020,22 @@
         if (selectInputFont) {
           selectInputFont.value = key;
         }
+      }
+
+      /** 入力文字および選択丸印（○）の色を反映 */
+      function applyInputColor(colorHex) {
+        const validHex = (typeof colorHex === 'string' && /^#[0-9a-fA-F]{6}$/.test(colorHex.trim()))
+          ? colorHex.trim().toLowerCase()
+          : '#000000';
+        currentInputColor = validHex;
+        document.documentElement.style.setProperty('--input-color', validHex);
+        if (inputColorPicker) {
+          inputColorPicker.value = validHex;
+        }
+        colorSwatches.forEach(btn => {
+          const swatchColor = (btn.dataset.color || '').toLowerCase();
+          btn.classList.toggle('active', swatchColor === validHex);
+        });
       }
 
       /** R8求人票（記入例）.pdf（立山歯科クリニック）のサンプルデータ */
@@ -1780,7 +2188,8 @@
           circles: {},
           rowHeights: {},
           notesQrUrl: currentNotesQrUrl || '',
-          inputFont: selectInputFont ? selectInputFont.value : 'meiryo'
+          inputFont: selectInputFont ? selectInputFont.value : 'meiryo',
+          inputColor: currentInputColor || '#000000'
         };
         fields.forEach(el => { data.fields[el.dataset.field] = el.value; });
         circles.forEach(el => {
@@ -1842,6 +2251,9 @@
         setNotesQrImage(data.notesQrUrl || '');
         if (data.inputFont && INPUT_FONTS[data.inputFont]) {
           applyInputFont(data.inputFont);
+        }
+        if (data.inputColor) {
+          applyInputColor(data.inputColor);
         }
         autoFitAllFields();
         if (data.rowHeights && typeof data.rowHeights === 'object') {
@@ -1963,6 +2375,46 @@
         return sheetEl ? (sheetEl.offsetHeight / 297) : 3.7795;
       }
 
+      /** プレビュー拡大・縮小の反映（印刷・PDF出力サイズには影響させず画面表示のみスケーリング） */
+      function updateScaleBoxDimensions() {
+        if (!sheetEl || !sheetScaleBoxEl) return;
+        const baseW = sheetEl.offsetWidth;
+        const baseH = sheetEl.offsetHeight;
+        sheetScaleBoxEl.style.width = `${Math.round(baseW * currentZoom)}px`;
+        sheetScaleBoxEl.style.height = `${Math.round(baseH * currentZoom)}px`;
+      }
+
+      function applyZoom(nextZoom) {
+        const clamped = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, Math.round(nextZoom * 100) / 100));
+        currentZoom = clamped;
+        if (sheetEl) {
+          sheetEl.style.transform = currentZoom === 1 ? '' : `scale(${currentZoom})`;
+        }
+        updateScaleBoxDimensions();
+        if (btnZoomReset) {
+          btnZoomReset.textContent = `${Math.round(currentZoom * 100)}%`;
+        }
+        if (btnZoomOut) {
+          btnZoomOut.disabled = currentZoom <= ZOOM_MIN + 0.001;
+        }
+        if (btnZoomIn) {
+          btnZoomIn.disabled = currentZoom >= ZOOM_MAX - 0.001;
+        }
+      }
+
+      /** 画面の表示領域に合わせてA4全体が見える倍率に調整 */
+      function fitSheetToViewport() {
+        if (!sheetEl) return;
+        const toolbarEl = document.querySelector('.toolbar');
+        const toolbarH = toolbarEl ? toolbarEl.offsetHeight : 60;
+        const availW = Math.max(280, window.innerWidth - 36);
+        const availH = Math.max(320, window.innerHeight - toolbarH - 36);
+        const scaleW = availW / sheetEl.offsetWidth;
+        const scaleH = availH / sheetEl.offsetHeight;
+        const fitScale = Math.min(scaleW, scaleH);
+        applyZoom(fitScale);
+      }
+
       /** 指定行の高さを設定（同期グループも連動） */
       function setRowHeight(el, mm, syncGroup = true) {
         const clamped = Math.max(4.5, Math.min(80, Math.round(mm * 2) / 2));
@@ -1981,6 +2433,7 @@
 
       /** 縦書きオーバーレイの位置・高さとA4収まり状態を同期 */
       function syncLayoutMetrics() {
+        const z = currentZoom || 1;
         const laborOverlay = document.getElementById('laborOverlay');
         const laborStart = document.getElementById('laborStartBlock');
         const laborBottom = document.getElementById('laborBottomBlock');
@@ -1989,8 +2442,8 @@
           const sec2Rect = sec2.getBoundingClientRect();
           const startRect = laborStart.getBoundingClientRect();
           const bottomRect = laborBottom.getBoundingClientRect();
-          laborOverlay.style.top = `${startRect.top - sec2Rect.top}px`;
-          laborOverlay.style.height = `${bottomRect.bottom - startRect.top}px`;
+          laborOverlay.style.top = `${(startRect.top - sec2Rect.top) / z}px`;
+          laborOverlay.style.height = `${(bottomRect.bottom - startRect.top) / z}px`;
         }
 
         const applyOverlay = document.getElementById('applyOverlay');
@@ -2000,10 +2453,11 @@
           const r1 = applyRow1.getBoundingClientRect();
           const r23 = applyRow23.getBoundingClientRect();
           applyOverlay.style.top = '0px';
-          applyOverlay.style.height = `${r23.bottom - r1.top}px`;
+          applyOverlay.style.height = `${(r23.bottom - r1.top) / z}px`;
         }
 
         autoFitAllFields();
+        updateScaleBoxDimensions();
 
         // A4用紙内への収まり判定
         if (sheetEl && formFrameEl && docTitleEl && docFooterEl && heightBadge) {
@@ -2019,6 +2473,287 @@
             heightBadge.classList.add('warn');
           }
         }
+
+        if (document.body.classList.contains('edit-inspect-mode')) {
+          renderEditLabelsOverlay();
+        }
+      }
+
+      /** 要素が属する枠名を取得 */
+      function getEnclosingFrameInfo(el) {
+        const rowParent = el.closest('[data-row-id]');
+        if (rowParent) {
+          const id = rowParent.dataset.rowId;
+          const info = ROW_FRAME_NAMES[id];
+          return info ? `${info.name} (${id})` : id;
+        }
+        if (el.closest('#notesQrBox')) return 'QRコード枠 (notesQrBox)';
+        if (el.closest('.sec-1')) return 'ユニット台数・診療所情報枠';
+        if (el.closest('.sec-2')) return '労働条件等枠';
+        if (el.closest('.sec-3')) return '応募要領等・受付印枠';
+        return '求人票枠';
+      }
+
+      /** 編集表示モード時のツールチップ表示設定 */
+      function bindInspectBadgeEvents(badgeEl, tooltipText, copyText) {
+        const updateTooltipPos = (e) => {
+          if (!hoverNoteTooltip) return;
+          const offset = 12;
+          let left = e.clientX + offset;
+          let top = e.clientY + offset;
+          const rect = hoverNoteTooltip.getBoundingClientRect();
+          if (left + rect.width > window.innerWidth - 8) {
+            left = Math.max(8, e.clientX - rect.width - offset);
+          }
+          if (top + rect.height > window.innerHeight - 8) {
+            top = Math.max(8, e.clientY - rect.height - offset);
+          }
+          hoverNoteTooltip.style.left = `${left}px`;
+          hoverNoteTooltip.style.top = `${top}px`;
+        };
+
+        badgeEl.addEventListener('mouseenter', (e) => {
+          if (!hoverNoteTooltip) return;
+          hoverNoteTooltip.textContent = tooltipText;
+          hoverNoteTooltip.classList.add('show');
+          updateTooltipPos(e);
+        });
+        badgeEl.addEventListener('mousemove', updateTooltipPos);
+        badgeEl.addEventListener('mouseleave', () => {
+          if (hoverNoteTooltip) hoverNoteTooltip.classList.remove('show');
+        });
+        badgeEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (copyTextToClipboard(copyText)) {
+            showToast(`「${copyText}」をコピーしました`);
+          }
+        });
+      }
+
+      /** 枠名・入力項目名オーバーレイを描画 */
+      function renderEditLabelsOverlay() {
+        if (!editLabelsLayer || !sheetEl) return;
+        editLabelsLayer.innerHTML = '';
+        const z = currentZoom || 1;
+        const sheetRect = sheetEl.getBoundingClientRect();
+        const frag = document.createDocumentFragment();
+
+        const addFrameBadge = (targetEl, labelName, idLabel, pos) => {
+          if (!targetEl) return;
+          const r = targetEl.getBoundingClientRect();
+          const unscaledW = r.width / z;
+          const unscaledH = r.height / z;
+          if (unscaledW === 0 || unscaledH === 0) return;
+          const badge = document.createElement('div');
+          badge.className = 'edit-frame-badge';
+          badge.textContent = labelName;
+          const topPx = (r.top - sheetRect.top) / z + 0.5;
+          badge.style.maxWidth = `${Math.max(unscaledW - 2, 18)}px`;
+          if (unscaledW < 34) {
+            badge.style.fontSize = '4.6pt';
+            badge.style.padding = '0 1.5px';
+          }
+          if (pos === 'tr') {
+            badge.style.top = `${topPx}px`;
+            badge.style.left = `${Math.max(0, (r.right - sheetRect.left) / z - 1)}px`;
+            badge.style.transform = 'translateX(-100%)';
+          } else if (pos === 'bl') {
+            badge.style.top = `${Math.max(0, (r.bottom - sheetRect.top) / z - 1)}px`;
+            badge.style.left = `${(r.left - sheetRect.left) / z + 0.5}px`;
+            badge.style.transform = 'translateY(-100%)';
+          } else {
+            badge.style.top = `${topPx}px`;
+            badge.style.left = `${(r.left - sheetRect.left) / z + 0.5}px`;
+          }
+          const pxPerMm = getPxPerMm();
+          const wMm = (unscaledW / pxPerMm).toFixed(1);
+          const hMm = (unscaledH / pxPerMm).toFixed(1);
+          const fullInfo = `枠名: ${labelName}${idLabel ? ` (${idLabel})` : ''}\nサイズ: 幅 ${wMm}mm × 高さ ${hMm}mm\n※クリックで枠名をコピー`;
+          bindInspectBadgeEvents(badge, fullInfo, labelName);
+          frag.appendChild(badge);
+        };
+
+        // 罫線で区切られた全セル（枠）を網羅的に定義して枠名バッジを配置
+        const getRowChild = (rowId, idx) => {
+          const r = document.querySelector(`[data-row-id="${rowId}"]`);
+          return r && r.children[idx] ? r.children[idx] : null;
+        };
+        const getRowSubChild = (rowId, idx1, idx2) => {
+          const c = getRowChild(rowId, idx1);
+          return c && c.children[idx2] ? c.children[idx2] : null;
+        };
+
+        const allCellFrames = [
+          // セクション1：診療所情報
+          { el: document.querySelector('.sec-1 > .v-text'), name: '診療所情報(見出し)', id: 'sec1_hdr', pos: 'tl' },
+          { el: getRowChild('s1_kana', 0), name: 'ふりがな(見出し)', id: 's1_kana_lbl', pos: 'tl' },
+          { el: getRowChild('s1_kana', 1), name: 'ふりがな', id: 's1_kana_val', pos: 'tl' },
+          { el: getRowChild('s1_name', 0), name: '診療所名(見出し)', id: 's1_name_lbl', pos: 'tl' },
+          { el: getRowChild('s1_name', 1), name: '診療所名', id: 's1_name_val', pos: 'tl' },
+          { el: document.querySelector('[data-row-id="s1_addr"]')?.parentElement?.previousElementSibling, name: '所在地・就業場所(見出し)', id: 's1_addr_lbl', pos: 'tl' },
+          { el: document.querySelector('[data-row-id="s1_addr"]'), name: '郵便番号・住所', id: 's1_addr', pos: 'tr' },
+          { el: getRowChild('s1_tel', 0), name: 'TEL', id: 's1_tel_box', pos: 'tl' },
+          { el: getRowChild('s1_tel', 1), name: 'FAX', id: 's1_fax_box', pos: 'tl' },
+          { el: getRowChild('s1_founder', 0), name: '開設者(見出し)', id: 's1_founder_lbl', pos: 'tl' },
+          { el: getRowSubChild('s1_founder', 1, 0), name: '開設者', id: 's1_founder_val', pos: 'tl' },
+          { el: getRowSubChild('s1_founder', 1, 1), name: '開設年(見出し)', id: 's1_founded_year_lbl', pos: 'tl' },
+          { el: getRowSubChild('s1_founder', 1, 2), name: '開設年', id: 's1_founded_year_val', pos: 'tl' },
+          { el: document.querySelector('[data-row-id="s1_contact_lbl"]'), name: '連絡先【担当者】(見出し)', id: 's1_contact_lbl', pos: 'tl' },
+          { el: document.querySelector('[data-row-id="s1_contact_name"]'), name: '担当者氏名', id: 's1_contact_name', pos: 'tl' },
+          { el: document.querySelector('[data-row-id="s1_stats"]'), name: '休業実績・就業規則・年間休日', id: 's1_stats', pos: 'tr' },
+          { el: getRowChild('s1_overview', 0), name: '診療所の概要(見出し)', id: 's1_overview_lbl', pos: 'tl' },
+          { el: getRowChild('s1_overview', 1), name: '診療所の概要(人数)', id: 's1_overview_val', pos: 'tl' },
+          { el: getRowChild('s1_dept', 0), name: '診療内容(見出し)', id: 's1_dept_lbl', pos: 'tl' },
+          { el: getRowChild('s1_dept', 1), name: '診療内容', id: 's1_dept_val', pos: 'tl' },
+          { el: document.querySelector('[data-field="unit_count"]')?.parentElement?.parentElement, name: 'ユニット台数', id: 'unit_box', pos: 'tl' },
+
+          // セクション2：労働条件等（左・中央）
+          { el: getRowChild('s2_job', 0), name: '求人情報(職種)(見出し)', id: 's2_job_lbl', pos: 'tl' },
+          { el: getRowSubChild('s2_job', 1, 0), name: '職種:歯科医師', id: 's2_job_dr', pos: 'tl' },
+          { el: getRowSubChild('s2_job', 1, 1), name: '職種:歯科技工士', id: 's2_job_dt', pos: 'tl' },
+          { el: getRowSubChild('s2_job', 1, 2), name: '職種:歯科衛生士', id: 's2_job_dh', pos: 'tl' },
+          { el: getRowChild('s2_hire', 0), name: '求人(採用)数(見出し)', id: 's2_hire_lbl', pos: 'tl' },
+          { el: getRowSubChild('s2_hire', 1, 0), name: '採用数(歯科医師)', id: 's2_hire_dr', pos: 'tl' },
+          { el: getRowSubChild('s2_hire', 1, 1), name: '採用数(歯科技工士)', id: 's2_hire_dt', pos: 'tl' },
+          { el: getRowSubChild('s2_hire', 1, 2), name: '採用数(歯科衛生士)', id: 's2_hire_dh', pos: 'tl' },
+          { el: document.getElementById('laborOverlay'), name: '労働条件等(見出し)', id: 'laborOverlay', pos: 'tl' },
+          { el: document.querySelector('[data-row-id="s2_base"]')?.parentElement?.previousElementSibling, name: '給与(賃金)(見出し)', id: 's2_salary_hdr', pos: 'tl' },
+          { el: getRowChild('s2_base', 0), name: '基本給(見出し)', id: 's2_base_lbl', pos: 'tl' },
+          { el: getRowSubChild('s2_base', 1, 0), name: '基本給(歯科医師)', id: 's2_base_dr', pos: 'tl' },
+          { el: getRowSubChild('s2_base', 1, 1), name: '基本給(歯科技工士)', id: 's2_base_dt', pos: 'tl' },
+          { el: getRowSubChild('s2_base', 1, 2), name: '基本給(歯科衛生士)', id: 's2_base_dh', pos: 'tl' },
+          { el: getRowChild('s2_alw1', 0), name: '手当1名称', id: 's2_alw1_lbl', pos: 'tl' },
+          { el: getRowSubChild('s2_alw1', 1, 0), name: '手当1(歯科医師)', id: 's2_alw1_dr', pos: 'tl' },
+          { el: getRowSubChild('s2_alw1', 1, 1), name: '手当1(歯科技工士)', id: 's2_alw1_dt', pos: 'tl' },
+          { el: getRowSubChild('s2_alw1', 1, 2), name: '手当1(歯科衛生士)', id: 's2_alw1_dh', pos: 'tl' },
+          { el: getRowChild('s2_alw2', 0), name: '手当2名称', id: 's2_alw2_lbl', pos: 'tl' },
+          { el: getRowSubChild('s2_alw2', 1, 0), name: '手当2(歯科医師)', id: 's2_alw2_dr', pos: 'tl' },
+          { el: getRowSubChild('s2_alw2', 1, 1), name: '手当2(歯科技工士)', id: 's2_alw2_dt', pos: 'tl' },
+          { el: getRowSubChild('s2_alw2', 1, 2), name: '手当2(歯科衛生士)', id: 's2_alw2_dh', pos: 'tl' },
+          { el: getRowChild('s2_alw3', 0), name: '手当3名称', id: 's2_alw3_lbl', pos: 'tl' },
+          { el: getRowSubChild('s2_alw3', 1, 0), name: '手当3(歯科医師)', id: 's2_alw3_dr', pos: 'tl' },
+          { el: getRowSubChild('s2_alw3', 1, 1), name: '手当3(歯科技工士)', id: 's2_alw3_dt', pos: 'tl' },
+          { el: getRowSubChild('s2_alw3', 1, 2), name: '手当3(歯科衛生士)', id: 's2_alw3_dh', pos: 'tl' },
+          { el: getRowChild('s2_sum', 0), name: '合計(見出し)', id: 's2_sum_lbl', pos: 'tl' },
+          { el: getRowSubChild('s2_sum', 1, 0), name: '合計(歯科医師)', id: 's2_sum_dr', pos: 'tl' },
+          { el: getRowSubChild('s2_sum', 1, 1), name: '合計(歯科技工士)', id: 's2_sum_dt', pos: 'tl' },
+          { el: getRowSubChild('s2_sum', 1, 2), name: '合計(歯科衛生士)', id: 's2_sum_dh', pos: 'tl' },
+          { el: getRowChild('s2_commute', 0), name: '通勤手当(見出し)', id: 's2_commute_lbl', pos: 'tl' },
+          { el: getRowChild('s2_commute', 1), name: '通勤手当', id: 's2_commute_val', pos: 'tl' },
+          { el: getRowChild('s2_cutoff', 0), name: '給与締切日(見出し)', id: 's2_cutoff_lbl', pos: 'tl' },
+          { el: getRowSubChild('s2_cutoff', 1, 0), name: '給与締切日', id: 's2_cutoff_val', pos: 'tl' },
+          { el: getRowSubChild('s2_cutoff', 1, 1), name: '給与支払日(見出し)', id: 's2_pay_lbl', pos: 'tl' },
+          { el: getRowSubChild('s2_cutoff', 1, 2), name: '給与支払日', id: 's2_pay_val', pos: 'tl' },
+          { el: getRowChild('s2_raise', 0), name: '昇給(見出し)', id: 's2_raise_lbl', pos: 'tl' },
+          { el: getRowChild('s2_raise', 1), name: '昇給', id: 's2_raise_val', pos: 'tl' },
+          { el: getRowChild('s2_bonus', 0), name: '賞与(見出し)', id: 's2_bonus_lbl', pos: 'tl' },
+          { el: getRowChild('s2_bonus', 1), name: '賞与', id: 's2_bonus_val', pos: 'tl' },
+          { el: getRowChild('s2_retire', 0), name: '退職金制度(見出し)', id: 's2_retire_lbl', pos: 'tl' },
+          { el: getRowChild('s2_retire', 1), name: '退職金制度', id: 's2_retire_val', pos: 'tl' },
+          { el: getRowChild('s2_age', 0), name: '定年制(見出し)', id: 's2_age_lbl', pos: 'tl' },
+          { el: getRowSubChild('s2_age', 1, 0), name: '定年制', id: 's2_age_val', pos: 'tl' },
+          { el: getRowSubChild('s2_age', 1, 1), name: '定年後の再雇用(見出し)', id: 's2_rehire_lbl', pos: 'tl' },
+          { el: getRowSubChild('s2_age', 1, 2), name: '定年後の再雇用', id: 's2_rehire_val', pos: 'tl' },
+
+          // セクション2：労働条件等（右：就業時間等・休日等）
+          { el: document.getElementById('workVerticalCell'), name: '就業時間等(見出し)', id: 'workVerticalCell', pos: 'tl' },
+          { el: document.querySelector('[data-row-id="s2_work1"]'), name: '就業時間1', id: 's2_work1', pos: 'tl' },
+          { el: document.querySelector('[data-row-id="s2_work2"]'), name: '就業時間2', id: 's2_work2', pos: 'tl' },
+          { el: document.querySelector('[data-row-id="s2_work3"]'), name: '就業時間3', id: 's2_work3', pos: 'tl' },
+          { el: getRowChild('s2_break', 0), name: '休憩(見出し)', id: 's2_break_lbl', pos: 'tl' },
+          { el: getRowChild('s2_break', 1), name: '休憩時間', id: 's2_break_val', pos: 'tl' },
+          { el: getRowChild('s2_shift', 0), name: '交代制(見出し)', id: 's2_shift_lbl', pos: 'tl' },
+          { el: getRowChild('s2_shift', 1), name: '交代制', id: 's2_shift_val', pos: 'tl' },
+          { el: getRowChild('s2_var', 0), name: '変形労働時間制(見出し)', id: 's2_var_lbl', pos: 'tl' },
+          { el: getRowChild('s2_var', 1), name: '変形労働時間制', id: 's2_var_val', pos: 'tl' },
+          { el: getRowChild('s2_week', 0), name: '週の所定労働時間(見出し)', id: 's2_week_lbl', pos: 'tl' },
+          { el: getRowChild('s2_week', 1), name: '週の所定労働時間', id: 's2_week_val', pos: 'tl' },
+          { el: document.querySelector('[data-row-id="s2_ovt"]')?.parentElement?.previousElementSibling, name: '休日等(見出し)', id: 's2_hol_hdr', pos: 'tl' },
+          { el: getRowChild('s2_ovt', 0), name: '時間外労働(見出し)', id: 's2_ovt_lbl', pos: 'tl' },
+          { el: getRowSubChild('s2_ovt', 1, 0), name: '時間外労働(有無)', id: 's2_ovt_yn', pos: 'tl' },
+          { el: getRowSubChild('s2_ovt', 1, 1), name: '時間外労働(月時間)', id: 's2_ovt_hr', pos: 'tl' },
+          { el: document.querySelector('[data-row-id="s2_hol"]'), name: '休日詳細', id: 's2_hol', pos: 'tr' },
+          { el: getRowChild('s2_paid', 0), name: '6ヵ月経過後有給(見出し)', id: 's2_paid_lbl', pos: 'tl' },
+          { el: getRowChild('s2_paid', 1), name: '年次有給休暇日数', id: 's2_paid_val', pos: 'tl' },
+
+          // セクション2：労働条件等（下部3行全幅）
+          { el: getRowChild('s2_ins', 0), name: '加入保険等(見出し)', id: 's2_ins_lbl', pos: 'tl' },
+          { el: getRowChild('s2_ins', 1), name: '加入保険等', id: 's2_ins_val', pos: 'tl' },
+          { el: getRowChild('s2_emp', 0), name: '雇用形態(見出し)', id: 's2_emp_lbl', pos: 'tl' },
+          { el: getRowChild('s2_emp', 1), name: '雇用形態', id: 's2_emp_val', pos: 'tl' },
+          { el: getRowChild('s2_trial', 0), name: '試用期間(見出し)', id: 's2_trial_lbl', pos: 'tl' },
+          { el: getRowChild('s2_trial', 1), name: '試用期間', id: 's2_trial_val', pos: 'tl' },
+
+          // セクション3：応募要領等・補足事項・受動喫煙対策・受付印
+          { el: document.getElementById('applyOverlay'), name: '応募要領等(見出し)', id: 'applyOverlay', pos: 'tl' },
+          { el: getRowChild('s3_docs', 1), name: '応募書類(見出し)', id: 's3_docs_lbl', pos: 'tl' },
+          { el: getRowChild('s3_docs', 2), name: '応募書類', id: 's3_docs_val', pos: 'tl' },
+          { el: getRowChild('s3_rec', 0), name: '受付期間(見出し)', id: 's3_rec_lbl', pos: 'tl' },
+          { el: getRowChild('s3_rec', 1), name: '受付期間', id: 's3_rec_val', pos: 'tl' },
+          { el: getRowChild('s3_sel', 0), name: '選考方法(見出し)', id: 's3_sel_lbl', pos: 'tl' },
+          { el: getRowChild('s3_sel', 1), name: '選考方法', id: 's3_sel_val', pos: 'tl' },
+          { el: getRowChild('s3_notes', 0), name: '補足事項(見出し)', id: 's3_notes_lbl', pos: 'tl' },
+          { el: getRowSubChild('s3_notes', 1, 0), name: '補足事項', id: 's3_notes_val', pos: 'tl' },
+          { el: document.getElementById('notesQrBox'), name: 'QRコード枠', id: 'notesQrBox', pos: 'tl' },
+          { el: getRowChild('s3_smoke', 0), name: '受動喫煙対策(見出し)', id: 's3_smoke_lbl', pos: 'tl' },
+          { el: getRowChild('s3_smoke', 1), name: '受動喫煙対策', id: 's3_smoke_val', pos: 'tl' },
+          { el: document.querySelector('.sec-3 > .row:last-child > div:last-child'), name: '受付印', id: 'stamp_box', pos: 'tr' }
+        ];
+
+        allCellFrames.forEach(item => {
+          addFrameBadge(item.el, item.name, item.id, item.pos);
+        });
+
+        // すべての入力項目（input / textarea）に入力項目名バッジを配置
+        fields.forEach(fieldEl => {
+          const key = fieldEl.dataset.field;
+          const meta = FIELD_ITEM_NAMES[key] || { short: key, full: key };
+          const r = fieldEl.getBoundingClientRect();
+          const unscaledW = r.width / z;
+          const unscaledH = r.height / z;
+          if (unscaledW === 0 && unscaledH === 0) return;
+
+          const badge = document.createElement('div');
+          badge.className = 'edit-field-badge';
+          badge.textContent = meta.short;
+
+          const boxW = Math.max(unscaledW, 16);
+          const boxH = Math.max(unscaledH, 13);
+          badge.style.left = `${(r.left - sheetRect.left) / z + unscaledW / 2}px`;
+          badge.style.top = `${(r.top - sheetRect.top) / z + boxH / 2}px`;
+          badge.style.maxWidth = `${Math.max(boxW + 4, 22)}px`;
+          if (boxW < 26) {
+            badge.style.fontSize = '4.8pt';
+            badge.style.padding = '0 1px';
+          }
+
+          const frameLabel = getEnclosingFrameInfo(fieldEl);
+          const tooltipText = `枠名: ${frameLabel}\n入力項目名: ${meta.full} (${key})\n※クリックで項目名をコピー`;
+          bindInspectBadgeEvents(badge, tooltipText, meta.full);
+          frag.appendChild(badge);
+        });
+
+        // QRコード画像入力欄の項目名バッジを配置
+        if (notesQrBox) {
+          const qrRect = notesQrBox.getBoundingClientRect();
+          const qrW = qrRect.width / z;
+          const qrH = qrRect.height / z;
+          if (qrW > 0 && qrH > 0) {
+            const qrBadge = document.createElement('div');
+            qrBadge.className = 'edit-field-badge';
+            qrBadge.textContent = 'QRコード画像';
+            qrBadge.style.left = `${(qrRect.left - sheetRect.left) / z + qrW / 2}px`;
+            qrBadge.style.top = `${(qrRect.top - sheetRect.top) / z + qrH / 2}px`;
+            bindInspectBadgeEvents(
+              qrBadge,
+              '枠名: 補足事項枠 (s3_notes)\n入力項目名: QRコード画像 (notesQrBox)\n※クリックで項目名をコピー',
+              'QRコード画像'
+            );
+            frag.appendChild(qrBadge);
+          }
+        }
+
+        editLabelsLayer.appendChild(frag);
       }
 
       /** 各行の下端にリサイズハンドルを生成・ドラッグ処理を設定 */
@@ -2031,9 +2766,10 @@
           rowEl.appendChild(handle);
 
           const startDrag = (clientY, clientX) => {
+            const z = currentZoom || 1;
             const pxPerMm = getPxPerMm();
             const startY = clientY;
-            const startHeightMm = rowEl.getBoundingClientRect().height / pxPerMm;
+            const startHeightMm = (rowEl.getBoundingClientRect().height / z) / pxPerMm;
             handle.classList.add('dragging');
             document.body.style.userSelect = 'none';
             document.body.style.cursor = 'ns-resize';
@@ -2046,7 +2782,7 @@
             const onMove = (ev) => {
               const curY = ev.touches ? ev.touches[0].clientY : ev.clientY;
               const curX = ev.touches ? ev.touches[0].clientX : ev.clientX;
-              const deltaMm = (curY - startY) / pxPerMm;
+              const deltaMm = ((curY - startY) / z) / pxPerMm;
               const updatedMm = setRowHeight(rowEl, startHeightMm + deltaMm, true);
               syncLayoutMetrics();
               resizeTooltip.textContent = `${updatedMm.toFixed(1)} mm`;
@@ -2140,6 +2876,20 @@
           el.classList.toggle('selected');
           saveToStorage();
         });
+        el.addEventListener('mouseenter', (e) => {
+          if (!document.body.classList.contains('edit-inspect-mode') || !hoverNoteTooltip) return;
+          const frameLabel = getEnclosingFrameInfo(el);
+          const optText = (el.textContent || '').trim();
+          hoverNoteTooltip.textContent = `枠名: ${frameLabel}\n選択項目名: ○選択「${optText}」 (${el.dataset.circle})`;
+          hoverNoteTooltip.classList.add('show');
+          hoverNoteTooltip.style.left = `${e.clientX + 12}px`;
+          hoverNoteTooltip.style.top = `${e.clientY + 12}px`;
+        });
+        el.addEventListener('mouseleave', () => {
+          if (document.body.classList.contains('edit-inspect-mode') && hoverNoteTooltip) {
+            hoverNoteTooltip.classList.remove('show');
+          }
+        });
       });
 
       // 補足事項右側のQRコード画像選択・削除
@@ -2199,51 +2949,85 @@
         showToast(`入力欄のフォントを「${label}」に変更しました`);
       });
 
-      // 行幅編集モード切替
-      toggleEditRow.addEventListener('change', () => {
-        const isEdit = toggleEditRow.checked;
-        document.body.classList.toggle('edit-row-mode', isEdit);
-        editRowWrap.classList.toggle('edit-active', isEdit);
-        toolbarGuide.textContent = isEdit
-          ? '各行の下罫線を上下にドラッグして行幅を調整できます（0.5mm刻み）'
-          : '文字欄は直接入力、選択項目（有・無など）はクリックで○が付きます';
-        syncLayoutMetrics();
-      });
-
-      // 現在値を初期値として保存
-      btnSaveDefaultRows.addEventListener('click', () => {
-        try {
-          const map = getCurrentRowHeightsMap();
-          localStorage.setItem(DEFAULT_ROWS_KEY, JSON.stringify(map));
+      // 入力色（文字・○の色）切替
+      colorSwatches.forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyInputColor(btn.dataset.color);
           saveToStorage();
-          showToast('現在の行幅を初期値として保存しました');
-        } catch (err) {
-          showToast('初期値の保存に失敗しました');
-        }
-      });
-
-      // 現在の行幅データをクリップボードにコピー
-      btnCopyRowHeights.addEventListener('click', () => {
-        const json = JSON.stringify(getCurrentRowHeightsMap());
-        if (copyTextToClipboard(json)) {
-          showToast('行幅データをコピーしました（チャットに貼るとコードに反映できます）');
-        } else {
-          showToast('コピーに失敗しました');
-        }
-      });
-
-      // 行幅リセット（保存した初期値または規定値へ戻す）
-      btnResetRows.addEventListener('click', () => {
-        rowEls.forEach(el => {
-          setRowHeight(el, getEffectiveDefaultHeight(el), false);
+          showToast(`入力色を「${btn.title || currentInputColor}」に変更しました`);
         });
-        syncLayoutMetrics();
-        saveToStorage();
-        showToast('行幅を初期状態にリセットしました');
       });
+
+      if (inputColorPicker) {
+        inputColorPicker.addEventListener('input', () => {
+          applyInputColor(inputColorPicker.value);
+        });
+        inputColorPicker.addEventListener('change', () => {
+          applyInputColor(inputColorPicker.value);
+          saveToStorage();
+          showToast(`入力色を ${currentInputColor} に変更しました`);
+        });
+      }
+
+      // 編集ボタン（枠名・入力項目名の表示切替）
+      function updateToolbarGuideText() {
+        const isInspect = document.body.classList.contains('edit-inspect-mode');
+        if (isInspect) {
+          toolbarGuide.textContent = '【編集表示中】青＝枠名、緑＝入力項目名（ラベルにホバーで詳細表示・クリックで名前をコピー）';
+        } else {
+          toolbarGuide.textContent = '文字欄は直接入力、選択項目（有・無など）はクリックで○が付きます';
+        }
+      }
+
+      if (btnEditInspect) {
+        btnEditInspect.addEventListener('click', () => {
+          const isActive = document.body.classList.toggle('edit-inspect-mode');
+          btnEditInspect.classList.toggle('active', isActive);
+          btnEditInspect.textContent = isActive ? '編集（表示中）' : '編集';
+          if (isActive) {
+            renderEditLabelsOverlay();
+          } else if (hoverNoteTooltip) {
+            hoverNoteTooltip.classList.remove('show');
+          }
+          updateToolbarGuideText();
+        });
+      }
 
       // ウィンドウリサイズ時にもオーバーレイを再同期
       window.addEventListener('resize', syncLayoutMetrics);
+
+      // プレビュー拡大・縮小ボタン操作
+      if (btnZoomOut) {
+        btnZoomOut.addEventListener('click', () => {
+          applyZoom(Math.round((currentZoom - ZOOM_STEP) * 10) / 10);
+        });
+      }
+      if (btnZoomIn) {
+        btnZoomIn.addEventListener('click', () => {
+          applyZoom(Math.round((currentZoom + ZOOM_STEP) * 10) / 10);
+        });
+      }
+      if (btnZoomReset) {
+        btnZoomReset.addEventListener('click', () => {
+          applyZoom(1);
+        });
+      }
+      if (btnZoomFit) {
+        btnZoomFit.addEventListener('click', () => {
+          fitSheetToViewport();
+        });
+      }
+
+      // Ctrl + マウスホイール（またはトラックパッドピンチ）で拡大・縮小
+      if (sheetWrapperEl) {
+        sheetWrapperEl.addEventListener('wheel', (e) => {
+          if (e.ctrlKey || e.metaKey) {
+            e.preventDefault();
+            const delta = e.deltaY < 0 ? 0.05 : -0.05;
+            applyZoom(currentZoom + delta);
+          }
+        }, { passive: false });
+      }
 
       // PDF出力（A4サイズPDFを直接生成してダウンロード）
       btnPdfExport.addEventListener('click', async () => {
@@ -2252,11 +3036,15 @@
           return;
         }
         const originalText = btnPdfExport.textContent;
+        const savedZoom = currentZoom;
         btnPdfExport.disabled = true;
         btnPdfExport.textContent = 'PDF生成中...';
         showToast('PDFを生成しています...');
 
         try {
+          if (savedZoom !== 1) {
+            applyZoom(1);
+          }
           const clinicInput = document.querySelector('[data-field="clinic_name"]');
           const baseName = (clinicInput && clinicInput.value.trim()) ? clinicInput.value.trim() : '求人票_新卒';
           const safeName = baseName.replace(/[\\/:*?"<>|]/g, '_');
@@ -2307,12 +3095,17 @@
                   * { box-sizing: border-box; margin: 0; padding: 0; }
                   html, body { background: #fff; font-family: "Yu Mincho", "Hiragino Mincho ProN", "MS PMincho", serif; color: #000; margin: 0; padding: 0; width: 210mm; }
                   .sheet { width: 210mm; height: 296.5mm; padding: 13mm 12mm 13mm 12mm; background: #fff; display: flex; flex-direction: column; justify-content: center; position: relative; overflow: hidden; margin: 0; }
-                  .doc-title { height: 11mm; display: flex; align-items: center; justify-content: center; font-size: 15.5pt; font-weight: 700; letter-spacing: 0.2em; line-height: 1; }
+                  .doc-title { height: 11mm; display: flex; align-items: center; justify-content: center; font-family: "MS Mincho", "ＭＳ 明朝", serif; font-size: 15.5pt; font-weight: 700; letter-spacing: 0.2em; line-height: 1; }
                   .form-frame { width: 100%; border: 1.5pt solid #000; display: flex; flex-direction: column; font-size: 8.5pt; line-height: 1.2; }
                   .bt { border-top: 0.45pt solid #000; }
+                  .bt-1pt { border-top: 1pt solid #000; }
+                  .bt-thick { border-top: 1.5pt solid #000; }
                   .bb { border-bottom: 0.45pt solid #000; }
+                  .bb-thick-cell { border-bottom: 1.5pt solid #000; }
                   .bl { border-left: 0.45pt solid #000; }
                   .br { border-right: 0.45pt solid #000; }
+                  .br-1pt { border-right: 1pt solid #000; }
+                  .br-thick-cell { border-right: 1.5pt solid #000; }
                   .bb-thick { border-bottom: 0.45pt solid #000; }
                   .br-thick { border-right: 0.45pt solid #000; }
                   .row { display: flex; width: 100%; }
@@ -2330,7 +3123,7 @@
                   .notes-qr-box img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; }
                   .alw3-cell { display: flex; flex-direction: column; justify-content: center; gap: 1px; height: 100%; min-height: 0; padding: 1px 3px; overflow: hidden; }
                   .circle-opt { position: relative; display: inline-block; padding: 0 1.5px; }
-                  .circle-opt.selected::after { content: ""; position: absolute; left: -3px; right: -3px; top: -2px; bottom: -2px; border: 1px solid #000; border-radius: 50%; }
+                  .circle-opt.selected::after { content: ""; position: absolute; left: -3px; right: -3px; top: -2px; bottom: -2px; border: 1px solid ${currentInputColor}; border-radius: 50%; }
                   .circle-opt.wide.selected::after { left: -4px; right: -4px; top: -2px; bottom: -2px; border-radius: 50%; }
                   .sec-1 { height: auto; display: flex; width: 100%; }
                   .right-stats-row { display: flex; align-items: center; justify-content: flex-start; gap: 4px; padding: 0 2px; font-size: 7.1pt; flex: 1; white-space: nowrap; }
@@ -2397,7 +3190,7 @@
                   if (snap.fontFamily) div.style.fontFamily = snap.fontFamily;
                   if (snap.fontSize) div.style.fontSize = snap.fontSize;
                   if (snap.fontWeight) div.style.fontWeight = snap.fontWeight;
-                  div.style.color = '#000';
+                  div.style.color = currentInputColor;
                   if (snap.textAlign) div.style.textAlign = snap.textAlign;
                   if (snap.padding) div.style.padding = snap.padding;
                   if (snap.margin) div.style.margin = snap.margin;
@@ -2447,6 +3240,9 @@
           console.error('PDF出力エラー:', err);
           showToast('PDFの生成に失敗しました。印刷ボタンからPDF保存をお試しください');
         } finally {
+          if (savedZoom !== 1) {
+            applyZoom(savedZoom);
+          }
           btnPdfExport.disabled = false;
           btnPdfExport.textContent = originalText;
         }
@@ -2529,6 +3325,8 @@
 
       // 初期化
       applyInputFont('meiryo');
+      applyInputColor('#000000');
+      applyZoom(1);
       initRowResizers();
       loadFromStorage();
       syncLayoutMetrics();
