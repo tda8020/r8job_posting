@@ -969,6 +969,87 @@
       letter-spacing: 0.01em;
     }
 
+    /* プレビュー画面最下部のセキュリティ注釈（印刷時は非表示） */
+    .privacy-notice {
+      margin-top: 14px;
+      padding: 0 16px;
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Meiryo", sans-serif;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: #e2e8f0;
+      opacity: 0.88;
+    }
+
+    /* スマホ用メニュー開閉ボタン（PCでは非表示） */
+    .btn-mobile-menu,
+    .mobile-menu-divider {
+      display: none;
+    }
+
+    /* ==========================================================================
+       スマートフォン向け省スペースメニュー設定（画面幅 768px 以下）
+       ========================================================================== */
+    @media (max-width: 768px) {
+      .toolbar {
+        padding: 8px 10px;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .toolbar-left,
+      .toolbar-actions {
+        display: contents;
+      }
+      .toolbar-title,
+      .toolbar-guide {
+        display: none !important;
+      }
+      .zoom-ctrl-wrap {
+        order: 1;
+      }
+      #btnPdfExport {
+        order: 2;
+      }
+      .btn-mobile-menu {
+        display: inline-flex;
+        order: 3;
+        margin-left: auto;
+        background: #334155;
+        color: #f8fafc;
+        border: 1px solid #64748b;
+        padding: 6px 10px;
+      }
+      .btn-mobile-menu.active {
+        background: #1e40af;
+        border-color: #60a5fa;
+        color: #ffffff;
+      }
+      .mobile-extra {
+        display: none !important;
+      }
+      .toolbar.mobile-menu-open .mobile-menu-divider {
+        display: block;
+        order: 4;
+        width: 100%;
+        height: 1px;
+        background: #334155;
+        margin: 2px 0;
+      }
+      .toolbar.mobile-menu-open .mobile-extra {
+        display: inline-flex !important;
+        order: 5;
+      }
+      .height-badge {
+        order: 5;
+      }
+      .help-panel {
+        order: 6;
+      }
+      .sheet-wrapper {
+        padding: 0 6px;
+      }
+    }
+
     /* ==========================================================================
        印刷・PDF出力専用スタイル
        ========================================================================== */
@@ -1019,12 +1100,12 @@
 <body>
 
   <!-- 上部固定ツールバー（印刷時は非表示） -->
-  <header class="toolbar no-print">
+  <header class="toolbar no-print" id="mainToolbar">
     <div class="toolbar-left">
       <div class="toolbar-title">求人票（新卒）入力・PDF出力アプリ</div>
-      <div class="toolbar-guide" id="toolbarGuide">文字欄は直接入力、選択項目（有・無など）はクリックで○が付きます</div>
+      <div class="toolbar-guide" id="toolbarGuide">文字欄は直接入力（Enter/Tabで次の欄へ）、選択項目（有・無など）はクリックで○が付きます</div>
       <div class="height-badge" id="heightBadge">A4収まり: OK</div>
-      <button type="button" class="btn btn-secondary" id="btnToggleHelp">入力方法</button>
+      <button type="button" class="btn btn-secondary mobile-extra" id="btnToggleHelp">入力方法</button>
     </div>
     <div class="toolbar-actions">
       <div class="zoom-ctrl-wrap" title="プレビュー画面の拡大・縮小（Ctrl + ホイールでも操作可）">
@@ -1033,12 +1114,14 @@
         <button type="button" class="btn-zoom" id="btnZoomIn" title="拡大 (＋10%)">＋</button>
         <button type="button" class="btn-zoom btn-zoom-fit" id="btnZoomFit" title="画面サイズに合わせて全体表示">全体</button>
       </div>
-      <button type="button" class="btn btn-edit-inspect" id="btnEditInspect">編集</button>
-      <label class="toggle-wrap">
+      <button type="button" class="btn btn-mobile-menu" id="btnMobileMenu" aria-expanded="false">メニュー ▾</button>
+      <div class="mobile-menu-divider"></div>
+      <button type="button" class="btn btn-edit-inspect mobile-extra" id="btnEditInspect">編集</button>
+      <label class="toggle-wrap mobile-extra">
         <input type="checkbox" id="toggleGuide" checked>
         <span>入力枠ガイド表示</span>
       </label>
-      <label class="font-select-wrap">
+      <label class="font-select-wrap mobile-extra">
         <span>入力フォント</span>
         <select id="selectInputFont" class="font-select">
           <option value="meiryo" selected>メイリオ</option>
@@ -1048,36 +1131,36 @@
           <option value="mspmincho">MS P明朝</option>
         </select>
       </label>
-      <div class="color-select-wrap" title="入力した文字や丸印（○）の色を変更します">
+      <div class="color-select-wrap mobile-extra" title="入力した文字や丸印（○）の色を変更します">
         <span>入力色</span>
         <button type="button" class="color-swatch active" data-color="#000000" style="background:#000000;" title="黒（標準）"></button>
         <button type="button" class="color-swatch" data-color="#dc2626" style="background:#dc2626;" title="赤（記入例・朱書きなど）"></button>
         <button type="button" class="color-swatch" data-color="#1d4ed8" style="background:#1d4ed8;" title="青"></button>
         <input type="color" id="inputColorPicker" class="color-picker-input" value="#000000" title="自由な色を選択">
       </div>
-      <button type="button" class="btn btn-sample" id="btnSample">サンプル入力</button>
-      <button type="button" class="btn btn-secondary" id="btnSaveJson">JSON保存</button>
-      <button type="button" class="btn btn-secondary" id="btnLoadJson">JSON読込</button>
+      <button type="button" class="btn btn-sample mobile-extra" id="btnSample">サンプル入力</button>
+      <button type="button" class="btn btn-secondary mobile-extra" id="btnSaveJson">JSON保存</button>
+      <button type="button" class="btn btn-secondary mobile-extra" id="btnLoadJson">JSON読込</button>
       <input type="file" id="fileLoadJson" accept=".json" style="display:none;">
-      <button type="button" class="btn btn-danger" id="btnClearAll">全クリア</button>
+      <button type="button" class="btn btn-danger mobile-extra" id="btnClearAll">全クリア</button>
       <button type="button" class="btn btn-primary" id="btnPdfExport">PDF出力</button>
-      <button type="button" class="btn btn-secondary" id="btnPrint">印刷</button>
+      <button type="button" class="btn btn-secondary mobile-extra" id="btnPrint">印刷</button>
     </div>
 
     <!-- メニュー内の入力方法簡易解説（初期状態は閉じて表示） -->
     <div class="help-panel" id="helpPanel">
       <div class="help-grid">
         <div>
-          <div class="help-item-title">③ 表示・フォント・入力色の切替</div>
-          「－ / 100% / ＋ / 全体」ボタン（または Ctrl＋マウスホイール）でプレビューを拡大縮小できます。「入力枠ガイド表示」「入力フォント」「入力色（文字・○の色）」の切替も可能です。
+          <div class="help-item-title">① 文字の入力・次の欄への移動</div>
+          水色の入力欄をクリックして文字を入力できます。<strong>Enterキー</strong>または<strong>Tabキー</strong>で次の入力欄へ移動します（Shift＋Enterで前の欄へ移動／休憩欄での改行）。
         </div>
         <div>
           <div class="help-item-title">② 丸印（○）の付け方</div>
           「有・無」「一般・小児」「全額・定額」などの選択肢をクリックすると○が付きます。もう一度クリックすると解除されます。
         </div>
         <div>
-          <div class="help-item-title">③ 表示・フォントの切替</div>
-          「－ / 100% / ＋ / 全体」ボタン（または Ctrl＋マウスホイール）でプレビューを拡大縮小できます。「入力枠ガイド表示」や「入力フォント」の切替も可能です。
+          <div class="help-item-title">③ 表示・フォント・入力色の切替</div>
+          「－ / 100% / ＋ / 全体」ボタン（または Ctrl＋マウスホイール）でプレビューを拡大縮小できます。「入力枠ガイド表示」「入力フォント」「入力色（文字・○の色）」の切替も可能です。
         </div>
         <div>
           <div class="help-item-title">④ 保存・サンプル・PDF出力</div>
@@ -1772,6 +1855,11 @@
     </div><!-- /.sheet-scale-box -->
   </main>
 
+  <!-- プレビュー画面最下部のセキュリティ注釈（印刷・PDF出力時は非表示） -->
+  <div class="privacy-notice no-print">
+    ※入力した内容はお使いの端末（ブラウザ）内でのみ処理され、外部サーバーやインターネット上に送信される仕組みは一切ないため、通信経路から情報が漏れることはありません。
+  </div>
+
   <!-- トースト通知 -->
   <div class="toast no-print" id="toast"></div>
   <!-- 行幅ドラッグ中の高さ表示 -->
@@ -1812,6 +1900,8 @@
       const formFrameEl = document.querySelector('.form-frame');
       const docTitleEl = document.querySelector('.doc-title');
       const docFooterEl = document.querySelector('.doc-footer');
+      const mainToolbar = document.getElementById('mainToolbar');
+      const btnMobileMenu = document.getElementById('btnMobileMenu');
       const btnZoomOut = document.getElementById('btnZoomOut');
       const btnZoomReset = document.getElementById('btnZoomReset');
       const btnZoomIn = document.getElementById('btnZoomIn');
@@ -1849,7 +1939,7 @@
       let dynamicFontStyleEl = null;
       let currentInputColor = '#000000';
       let currentZoom = 1;
-      const ZOOM_MIN = 0.4;
+      const ZOOM_MIN = 0.35;
       const ZOOM_MAX = 2.5;
       const ZOOM_STEP = 0.1;
 
@@ -2159,7 +2249,7 @@
         if (!str) return null;
         const normalized = str
           .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
-          .replace(/[,，円￥\s]/g, '');
+          .replace(/[,，円¥￥\s]/g, '');
         if (normalized === '' || isNaN(Number(normalized))) return null;
         return Number(normalized);
       }
@@ -2178,7 +2268,8 @@
         });
         const sumEl = document.querySelector(`[data-field="sum_${role}"]`);
         if (sumEl) {
-          sumEl.value = hasValue ? total.toLocaleString('ja-JP') : '';
+          sumEl.value = hasValue ? `${total.toLocaleString('ja-JP')}円` : '';
+          sumEl.dataset.prevSalVal = sumEl.value;
         }
       }
 
@@ -2234,6 +2325,7 @@
         fields.forEach(el => {
           const k = el.dataset.field;
           el.value = (data.fields && typeof data.fields[k] === 'string') ? data.fields[k] : '';
+          el.dataset.prevSalVal = el.value;
         });
         const circleData = Object.assign({}, data.circles || {});
         if (circleData.hol_sun_pub) {
@@ -2694,180 +2786,380 @@
           { el: getRowChild('s3_sel', 1), name: '選考方法', id: 's3_sel_val', pos: 'tl' },
           { el: getRowChild('s3_notes', 0), name: '補足事項(見出し)', id: 's3_notes_lbl', pos: 'tl' },
           { el: getRowSubChild('s3_notes', 1, 0), name: '補足事項', id: 's3_notes_val', pos: 'tl' },
-          { el: document.getElementById('notesQrBox'), name: 'QRコード枠', id: 'notesQrBox', pos: 'tl' },
+          { el: document.getElementById('notesQrBox'), name: 'QRコード枠', id: 'notesQrBox', pos: 'tr' },
           { el: getRowChild('s3_smoke', 0), name: '受動喫煙対策(見出し)', id: 's3_smoke_lbl', pos: 'tl' },
           { el: getRowChild('s3_smoke', 1), name: '受動喫煙対策', id: 's3_smoke_val', pos: 'tl' },
-          { el: document.querySelector('.sec-3 > .row:last-child > div:last-child'), name: '受付印', id: 'stamp_box', pos: 'tr' }
+          { el: document.querySelector('#sec3 > .row:last-child > div:last-child'), name: '受付印', id: 's3_stamp', pos: 'tl' }
         ];
 
         allCellFrames.forEach(item => {
           addFrameBadge(item.el, item.name, item.id, item.pos);
         });
 
-        // すべての入力項目（input / textarea）に入力項目名バッジを配置
-        fields.forEach(fieldEl => {
-          const key = fieldEl.dataset.field;
-          const meta = FIELD_ITEM_NAMES[key] || { short: key, full: key };
-          const r = fieldEl.getBoundingClientRect();
+        // 各入力欄の項目名バッジを配置
+        fields.forEach(el => {
+          const r = el.getBoundingClientRect();
           const unscaledW = r.width / z;
           const unscaledH = r.height / z;
-          if (unscaledW === 0 && unscaledH === 0) return;
+          if (unscaledW === 0 || unscaledH === 0) return;
 
+          const key = el.dataset.field;
+          const meta = FIELD_ITEM_NAMES[key] || { short: key, full: key };
           const badge = document.createElement('div');
           badge.className = 'edit-field-badge';
           badge.textContent = meta.short;
-
-          const boxW = Math.max(unscaledW, 16);
-          const boxH = Math.max(unscaledH, 13);
-          badge.style.left = `${(r.left - sheetRect.left) / z + unscaledW / 2}px`;
-          badge.style.top = `${(r.top - sheetRect.top) / z + boxH / 2}px`;
-          badge.style.maxWidth = `${Math.max(boxW + 4, 22)}px`;
-          if (boxW < 26) {
-            badge.style.fontSize = '4.8pt';
-            badge.style.padding = '0 1px';
+          badge.style.left = `${(r.left - sheetRect.left + r.width / 2) / z}px`;
+          badge.style.top = `${(r.top - sheetRect.top + r.height / 2) / z}px`;
+          badge.style.transform = 'translate(-50%, -50%)';
+          badge.style.maxWidth = `${Math.max(unscaledW + 6, 22)}px`;
+          if (unscaledW < 28) {
+            badge.style.fontSize = '4.6pt';
+            badge.style.padding = '0 1.5px';
           }
 
-          const frameLabel = getEnclosingFrameInfo(fieldEl);
-          const tooltipText = `枠名: ${frameLabel}\n入力項目名: ${meta.full} (${key})\n※クリックで項目名をコピー`;
-          bindInspectBadgeEvents(badge, tooltipText, meta.full);
+          const frameLabel = getEnclosingFrameInfo(el);
+          const fullInfo = `枠名: ${frameLabel}\n入力項目名: ${meta.full} (${key})\n※クリックで項目名をコピー`;
+          bindInspectBadgeEvents(badge, fullInfo, meta.short);
           frag.appendChild(badge);
         });
-
-        // QRコード画像入力欄の項目名バッジを配置
-        if (notesQrBox) {
-          const qrRect = notesQrBox.getBoundingClientRect();
-          const qrW = qrRect.width / z;
-          const qrH = qrRect.height / z;
-          if (qrW > 0 && qrH > 0) {
-            const qrBadge = document.createElement('div');
-            qrBadge.className = 'edit-field-badge';
-            qrBadge.textContent = 'QRコード画像';
-            qrBadge.style.left = `${(qrRect.left - sheetRect.left) / z + qrW / 2}px`;
-            qrBadge.style.top = `${(qrRect.top - sheetRect.top) / z + qrH / 2}px`;
-            bindInspectBadgeEvents(
-              qrBadge,
-              '枠名: 補足事項枠 (s3_notes)\n入力項目名: QRコード画像 (notesQrBox)\n※クリックで項目名をコピー',
-              'QRコード画像'
-            );
-            frag.appendChild(qrBadge);
-          }
-        }
 
         editLabelsLayer.appendChild(frag);
       }
 
-      /** 各行の下端にリサイズハンドルを生成・ドラッグ処理を設定 */
+      /** 各行の初期高さ設定およびリサイズハンドルの初期化 */
       function initRowResizers() {
         rowEls.forEach(rowEl => {
-          rowEl.dataset.currentHeight = rowEl.dataset.defaultHeight;
+          const initH = getEffectiveDefaultHeight(rowEl);
+          if (!isNaN(initH)) {
+            setRowHeight(rowEl, initH, false);
+          }
+
           const handle = document.createElement('div');
           handle.className = 'row-resize-handle no-print';
-          handle.title = '上下にドラッグして行幅を変更';
           rowEl.appendChild(handle);
 
-          const startDrag = (clientY, clientX) => {
-            const z = currentZoom || 1;
-            const pxPerMm = getPxPerMm();
-            const startY = clientY;
-            const startHeightMm = (rowEl.getBoundingClientRect().height / z) / pxPerMm;
-            handle.classList.add('dragging');
-            document.body.style.userSelect = 'none';
-            document.body.style.cursor = 'ns-resize';
+          let startY = 0;
+          let startMm = 0;
+          let dragging = false;
 
-            resizeTooltip.textContent = `${startHeightMm.toFixed(1)} mm`;
-            resizeTooltip.style.left = `${clientX + 14}px`;
-            resizeTooltip.style.top = `${clientY - 12}px`;
-            resizeTooltip.classList.add('show');
+          const onPointerMove = (e) => {
+            if (!dragging) return;
+            const dyPx = (e.clientY - startY) / (currentZoom || 1);
+            const nextMm = startMm + dyPx / getPxPerMm();
+            const appliedMm = setRowHeight(rowEl, nextMm, true);
+            syncLayoutMetrics();
+            if (resizeTooltip) {
+              const labelInfo = ROW_FRAME_NAMES[rowEl.dataset.rowId];
+              const labelText = labelInfo ? labelInfo.name : rowEl.dataset.rowId;
+              resizeTooltip.textContent = `${labelText}: ${appliedMm.toFixed(1)}mm`;
+              resizeTooltip.style.left = `${e.clientX + 12}px`;
+              resizeTooltip.style.top = `${e.clientY + 12}px`;
+            }
+          };
 
-            const onMove = (ev) => {
-              const curY = ev.touches ? ev.touches[0].clientY : ev.clientY;
-              const curX = ev.touches ? ev.touches[0].clientX : ev.clientX;
-              const deltaMm = ((curY - startY) / z) / pxPerMm;
-              const updatedMm = setRowHeight(rowEl, startHeightMm + deltaMm, true);
-              syncLayoutMetrics();
-              resizeTooltip.textContent = `${updatedMm.toFixed(1)} mm`;
-              resizeTooltip.style.left = `${curX + 14}px`;
-              resizeTooltip.style.top = `${curY - 12}px`;
-            };
-
-            const onEnd = () => {
-              handle.classList.remove('dragging');
-              document.body.style.userSelect = '';
-              document.body.style.cursor = '';
-              resizeTooltip.classList.remove('show');
-              window.removeEventListener('mousemove', onMove);
-              window.removeEventListener('mouseup', onEnd);
-              window.removeEventListener('touchmove', onMove);
-              window.removeEventListener('touchend', onEnd);
-              saveToStorage();
-            };
-
-            window.addEventListener('mousemove', onMove);
-            window.addEventListener('mouseup', onEnd);
-            window.addEventListener('touchmove', onMove, { passive: false });
-            window.addEventListener('touchend', onEnd);
+          const onPointerUp = () => {
+            if (!dragging) return;
+            dragging = false;
+            handle.classList.remove('dragging');
+            if (resizeTooltip) resizeTooltip.classList.remove('show');
+            window.removeEventListener('mousemove', onPointerMove);
+            window.removeEventListener('mouseup', onPointerUp);
+            saveToStorage();
           };
 
           handle.addEventListener('mousedown', (e) => {
             if (!document.body.classList.contains('edit-row-mode')) return;
             e.preventDefault();
-            startDrag(e.clientY, e.clientX);
+            dragging = true;
+            startY = e.clientY;
+            startMm = parseFloat(rowEl.dataset.currentHeight || rowEl.dataset.defaultHeight) || 8.5;
+            handle.classList.add('dragging');
+            if (resizeTooltip) {
+              resizeTooltip.classList.add('show');
+              resizeTooltip.style.left = `${e.clientX + 12}px`;
+              resizeTooltip.style.top = `${e.clientY + 12}px`;
+            }
+            window.addEventListener('mousemove', onPointerMove);
+            window.addEventListener('mouseup', onPointerUp);
           });
-
-          handle.addEventListener('touchstart', (e) => {
-            if (!document.body.classList.contains('edit-row-mode')) return;
-            e.preventDefault();
-            startDrag(e.touches[0].clientY, e.touches[0].clientX);
-          }, { passive: false });
         });
       }
 
+      /** 入力データを localStorage に自動保存 */
       function saveToStorage() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
+          const data = collectData();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
         } catch (err) {
-          console.error('保存エラー:', err);
+          // ストレージ容量超過時などは無視
         }
       }
 
+      /** 保存済みデータを localStorage から復元 */
       function loadFromStorage() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            applyData(parsed);
-            if (!parsed.rowHeights || Object.keys(parsed.rowHeights).length === 0) {
-              rowEls.forEach(el => setRowHeight(el, getEffectiveDefaultHeight(el), false));
-              syncLayoutMetrics();
-            }
-          } else {
-            rowEls.forEach(el => setRowHeight(el, getEffectiveDefaultHeight(el), false));
-            syncLayoutMetrics();
-          }
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          applyData(parsed);
         } catch (err) {
-          console.error('復元エラー:', err);
+          // 破損データは無視
         }
       }
 
-      // 給与パーツ入力時は自動計算して保存
+      /** 給与（賃金）の金額自動整形対象フィールド */
+      const SALARY_AMOUNT_FIELDS = new Set([
+        'base_dr', 'base_dt', 'base_dh',
+        'alw1_dr', 'alw1_dt', 'alw1_dh',
+        'alw2_dr', 'alw2_dt', 'alw2_dh',
+        'alw3_dr', 'alw3_dt', 'alw3_dh',
+        'sum_dr', 'sum_dt', 'sum_dh'
+      ]);
+
+      /** 給与金額欄の自動整形（例: 10000 → 10,000円） */
+      function formatSalaryField(el, inputType = '') {
+        if (!el) return;
+        const raw = el.value;
+        const prev = el.dataset.prevSalVal || '';
+
+        if (raw === '') {
+          el.dataset.prevSalVal = '';
+          return;
+        }
+
+        const toHalfDigits = s => s.replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0));
+        const caretPos = typeof el.selectionStart === 'number' ? el.selectionStart : null;
+        const normalized = toHalfDigits(raw);
+        let stripped = normalized.replace(/[,，円¥￥\s]/g, '');
+
+        if (stripped === '') {
+          el.value = '';
+          el.dataset.prevSalVal = '';
+          return;
+        }
+
+        // 数字以外の文字（例: 「〜」「応相談」など）が含まれる場合は入力中の文字を保持
+        if (!/^\d+$/.test(stripped)) {
+          el.dataset.prevSalVal = raw;
+          return;
+        }
+
+        let digitsBefore = caretPos !== null
+          ? (toHalfDigits(raw.slice(0, caretPos)).match(/\d/g) || []).length
+          : stripped.length;
+
+        if (inputType === 'deleteContentBackward' && prev) {
+          const prevStripped = toHalfDigits(prev).replace(/[,，円¥￥\s]/g, '');
+          if (/^\d+$/.test(prevStripped) && stripped === prevStripped) {
+            const rawHasYen = /[円¥￥]/.test(raw);
+            if (prev.endsWith('円') && !rawHasYen) {
+              // 末尾「円」の直後からBackspaceした場合、末尾の数字を1文字削除
+              stripped = stripped.slice(0, -1);
+              digitsBefore = stripped.length;
+            } else if (caretPos !== null && digitsBefore > 0) {
+              // カンマ「,」の直後からBackspaceした場合、直前の数字を1文字削除
+              stripped = stripped.slice(0, digitsBefore - 1) + stripped.slice(digitsBefore);
+              digitsBefore -= 1;
+            }
+          }
+        }
+
+        if (stripped === '') {
+          el.value = '';
+          el.dataset.prevSalVal = '';
+          return;
+        }
+
+        let leadingZerosRemoved = 0;
+        if (stripped.length > 1 && stripped.startsWith('0')) {
+          const trimmed = stripped.replace(/^0+(?=\d)/, '');
+          leadingZerosRemoved = stripped.length - trimmed.length;
+          stripped = trimmed;
+        }
+
+        const formatted = `${BigInt(stripped).toLocaleString('ja-JP')}円`;
+        if (el.value !== formatted) {
+          el.value = formatted;
+        }
+        el.dataset.prevSalVal = formatted;
+
+        if (document.activeElement === el && caretPos !== null) {
+          const targetDigits = Math.max(0, digitsBefore - leadingZerosRemoved);
+          let newCaret = 0;
+          if (targetDigits > 0) {
+            let count = 0;
+            for (let i = 0; i < formatted.length; i++) {
+              if (/\d/.test(formatted[i])) {
+                count++;
+                if (count === targetDigits) {
+                  newCaret = i + 1;
+                  break;
+                }
+              }
+            }
+          }
+          try {
+            el.setSelectionRange(newCaret, newCaret);
+          } catch (err) {}
+        }
+      }
+
+      /** フォーカス離脱時の給与整形（範囲入力 190000～220000 等にも対応） */
+      function formatSalaryFieldOnBlur(el) {
+        if (!el) return false;
+        const before = el.value;
+        formatSalaryField(el, '');
+        const half = el.value
+          .replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0))
+          .replace(/[,，¥￥\s]/g, '')
+          .replace(/円/g, '');
+        const rangeMatch = half.match(/^(\d+)([〜～~\-－ー])(\d+)$/);
+        if (rangeMatch) {
+          const n1 = BigInt(rangeMatch[1]).toLocaleString('ja-JP');
+          const n2 = BigInt(rangeMatch[3]).toLocaleString('ja-JP');
+          el.value = `${n1}${rangeMatch[2]}${n2}円`;
+        }
+        el.dataset.prevSalVal = el.value;
+        return el.value !== before;
+      }
+
+      // 給与パーツ入力時は自動整形・合計再計算して保存
       salParts.forEach(el => {
-        el.addEventListener('input', () => {
+        el.addEventListener('focus', () => {
+          el.dataset.prevSalVal = el.value;
+        });
+        el.addEventListener('input', (e) => {
+          if (!e.isComposing) {
+            formatSalaryField(el, e.inputType || '');
+          }
           autoFitFieldText(el);
           recalcSalarySum(el.dataset.role);
           const sumEl = document.querySelector(`[data-field="sum_${el.dataset.role}"]`);
           if (sumEl) autoFitFieldText(sumEl);
           saveToStorage();
         });
+        el.addEventListener('compositionend', () => {
+          formatSalaryField(el, '');
+          autoFitFieldText(el);
+          recalcSalarySum(el.dataset.role);
+          const sumEl = document.querySelector(`[data-field="sum_${el.dataset.role}"]`);
+          if (sumEl) autoFitFieldText(sumEl);
+          saveToStorage();
+        });
+        el.addEventListener('blur', () => {
+          const changed = formatSalaryFieldOnBlur(el);
+          autoFitFieldText(el);
+          if (changed) {
+            recalcSalarySum(el.dataset.role);
+            const sumEl = document.querySelector(`[data-field="sum_${el.dataset.role}"]`);
+            if (sumEl) autoFitFieldText(sumEl);
+          }
+          saveToStorage();
+        });
       });
 
-      // その他の入力欄（合計欄の手動上書き含む）
+      /** 郵便番号の自動整形（ハイフン有無・全角入力すべて 000-0000 形式に統一） */
+      function formatZipField(el, isDeleteBackward = false) {
+        if (!el) return;
+        const normalized = el.value
+          .replace(/[０-９]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
+          .replace(/[ー－―‐−]/g, '-');
+        const digits = normalized.replace(/\D/g, '').slice(0, 7);
+        let formatted = digits;
+        if (digits.length >= 4) {
+          formatted = `${digits.slice(0, 3)}-${digits.slice(3)}`;
+        } else if (digits.length === 3 && normalized.endsWith('-') && !isDeleteBackward) {
+          formatted = `${digits}-`;
+        }
+        if (el.value !== formatted) {
+          el.value = formatted;
+        }
+      }
+
+      // その他の入力欄（合計欄の手動上書き・郵便番号の自動整形含む）
       fields.forEach(el => {
         if (!el.classList.contains('sal-part')) {
-          el.addEventListener('input', () => {
+          const isZip = el.dataset.field === 'zip';
+          const isSalarySum = SALARY_AMOUNT_FIELDS.has(el.dataset.field);
+          if (isSalarySum) {
+            el.addEventListener('focus', () => {
+              el.dataset.prevSalVal = el.value;
+            });
+          }
+          el.addEventListener('input', (e) => {
+            if (isZip && !e.isComposing) {
+              formatZipField(el, e.inputType === 'deleteContentBackward');
+            } else if (isSalarySum && !e.isComposing) {
+              formatSalaryField(el, e.inputType || '');
+            }
             autoFitFieldText(el);
             saveToStorage();
           });
+          if (isZip) {
+            el.addEventListener('compositionend', () => {
+              formatZipField(el, false);
+              autoFitFieldText(el);
+              saveToStorage();
+            });
+            el.addEventListener('blur', () => {
+              formatZipField(el, false);
+              autoFitFieldText(el);
+              saveToStorage();
+            });
+          } else if (isSalarySum) {
+            el.addEventListener('compositionend', () => {
+              formatSalaryField(el, '');
+              autoFitFieldText(el);
+              saveToStorage();
+            });
+            el.addEventListener('blur', () => {
+              formatSalaryFieldOnBlur(el);
+              autoFitFieldText(el);
+              saveToStorage();
+            });
+          }
         }
+      });
+
+      // Enterキーで次の入力項目へ移動（IME変換確定時は除外）
+      const fieldList = Array.from(fields);
+      fieldList.forEach((el, idx) => {
+        el.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter') return;
+          // 日本語入力の変換確定Enterでは移動しない
+          if (e.isComposing || e.keyCode === 229) return;
+
+          const isTextarea = el.tagName === 'TEXTAREA';
+          const isLastField = idx === fieldList.length - 1;
+
+          // 最後の自由記述欄（補足事項）での通常Enter、またはtextareaでのShift+Enter / Alt+Enterは改行を許可
+          if ((isTextarea && isLastField && !e.shiftKey) || (isTextarea && (e.shiftKey || e.altKey))) {
+            if (isTextarea && e.altKey && !e.shiftKey) {
+              e.preventDefault();
+              const start = typeof el.selectionStart === 'number' ? el.selectionStart : el.value.length;
+              const end = typeof el.selectionEnd === 'number' ? el.selectionEnd : el.value.length;
+              el.value = el.value.slice(0, start) + '\n' + el.value.slice(end);
+              el.selectionStart = el.selectionEnd = start + 1;
+              autoFitFieldText(el);
+              saveToStorage();
+            }
+            return;
+          }
+
+          e.preventDefault();
+
+          // Shift+Enterで前の入力欄へ、通常Enterで次の入力欄へ移動
+          const step = (!isTextarea && e.shiftKey) ? -1 : 1;
+          const nextIdx = idx + step;
+          if (nextIdx >= 0 && nextIdx < fieldList.length) {
+            const nextEl = fieldList[nextIdx];
+            nextEl.focus();
+            if (nextEl.tagName === 'INPUT' && typeof nextEl.select === 'function') {
+              nextEl.select();
+            }
+            nextEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          }
+        });
       });
 
       // 丸付けトグル
@@ -2940,6 +3232,20 @@
         });
       }
 
+      // スマートフォン表示時のメニュー開閉
+      if (btnMobileMenu && mainToolbar) {
+        btnMobileMenu.addEventListener('click', () => {
+          const isOpen = mainToolbar.classList.toggle('mobile-menu-open');
+          btnMobileMenu.classList.toggle('active', isOpen);
+          btnMobileMenu.setAttribute('aria-expanded', String(isOpen));
+          btnMobileMenu.textContent = isOpen ? '閉じる ▴' : 'メニュー ▾';
+          if (!isOpen && helpPanel && helpPanel.classList.contains('open')) {
+            helpPanel.classList.remove('open');
+            if (btnToggleHelp) btnToggleHelp.textContent = '入力方法';
+          }
+        });
+      }
+
       // 入力欄フォント切替
       selectInputFont.addEventListener('change', () => {
         applyInputFont(selectInputFont.value);
@@ -2975,7 +3281,7 @@
         if (isInspect) {
           toolbarGuide.textContent = '【編集表示中】青＝枠名、緑＝入力項目名（ラベルにホバーで詳細表示・クリックで名前をコピー）';
         } else {
-          toolbarGuide.textContent = '文字欄は直接入力、選択項目（有・無など）はクリックで○が付きます';
+          toolbarGuide.textContent = '文字欄は直接入力（Enter/Tabで次の欄へ）、選択項目（有・無など）はクリックで○が付きます';
         }
       }
 
@@ -3314,7 +3620,7 @@
         if (e.target === clearModal) clearModal.classList.remove('open');
       });
       btnConfirmClear.addEventListener('click', () => {
-        fields.forEach(el => { el.value = ''; });
+        fields.forEach(el => { el.value = ''; el.dataset.prevSalVal = ''; });
         circles.forEach(el => el.classList.remove('selected'));
         setNotesQrImage('');
         autoFitAllFields();
@@ -3326,7 +3632,11 @@
       // 初期化
       applyInputFont('meiryo');
       applyInputColor('#000000');
-      applyZoom(1);
+      if (window.innerWidth <= 768) {
+        fitSheetToViewport();
+      } else {
+        applyZoom(1);
+      }
       initRowResizers();
       loadFromStorage();
       syncLayoutMetrics();
